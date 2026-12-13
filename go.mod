@@ -21,7 +21,7 @@ require (
 )
 
 require (
-	github.com/bzimmer/httpwares v0.1.3 // indirect
+	github.com/bzimmer/httpwares v0.1.4 // indirect
 	github.com/cpuguy83/go-md2man/v2 v2.0.7 // indirect
 	github.com/hashicorp/go-immutable-radix v1.3.1 // indirect
 	github.com/hashicorp/golang-lru v1.0.2 // indirect
