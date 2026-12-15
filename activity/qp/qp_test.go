@@ -54,7 +54,10 @@ func TestUpload(t *testing.T) {
 		},
 		{
 			Name: "batch poll two files",
-			Args: []string{"gravl", "cp", "upload", "--to", "blackhole", "--poll", "--batch-poll", "--interval", "1ms", "/batch/"},
+			Args: []string{
+				"gravl", "cp", "upload", "--to", "blackhole", "--poll",
+				"--batch-poll", "--interval", "1ms", "/batch/",
+			},
 			Before: func(c *cli.Context) error {
 				gravl.Runtime(c).Uploaders[blackhole.Provider] = blackhole.UploaderFunc
 				a := assert.New(t)
@@ -99,7 +102,9 @@ func TestUpload(t *testing.T) {
 				a.Len(lines, 1)
 				var r map[string]any
 				a.NoError(json.Unmarshal([]byte(lines[0]), &r))
-				a.True(strings.HasSuffix(r["file"].(string), ".fit"), r["file"])
+				file, ok := r["file"].(string)
+				a.True(ok)
+				a.True(strings.HasSuffix(file, ".fit"), file)
 				a.Equal("blackhole", r["provider"])
 				_, hasUploadID := r["upload_id"]
 				a.True(hasUploadID)

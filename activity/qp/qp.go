@@ -12,7 +12,6 @@ import (
 	api "github.com/bzimmer/activity"
 	"github.com/hashicorp/go-metrics"
 	"github.com/rs/zerolog/log"
-	"github.com/spf13/afero"
 	"github.com/urfave/cli/v2"
 	"golang.org/x/sync/errgroup"
 
@@ -180,77 +179,92 @@ func (x *xfer) writeReceipt(file string, u, last api.Upload) {
 	}
 }
 
+type pendingUpload struct {
+	path string
+	up   api.Upload
+}
+
+// uploadOne uploads a single walked file, polling immediately unless
+// batch mode defers polling (recorded in pend).
+func (x *xfer) uploadOne(c *cli.Context, res *walkResult, batch bool, pend *[]pendingUpload) error {
+	ctx, cancel := context.WithTimeout(c.Context, c.Duration("timeout"))
+	defer cancel()
+	fp, err := gravl.Runtime(c).Fs.Open(res.path)
+	if err != nil {
+		return err
+	}
+	defer fp.Close()
+	file := &api.File{
+		Name:     filepath.Base(res.path),
+		Filename: res.path,
+		Reader:   fp,
+		Format:   api.ToFormat(filepath.Ext(res.path)),
+	}
+	u, err := x.upload(ctx, file)
+	if err != nil {
+		return err
+	}
+	if !c.Bool("poll") {
+		if err = x.encoder.Encode(u); err != nil {
+			return err
+		}
+		x.writeReceipt(res.path, u, u)
+		return nil
+	}
+	if batch {
+		// Defer polling until every file is uploaded; emit the
+		// upload response now (same contract as the non-poll path).
+		*pend = append(*pend, pendingUpload{path: res.path, up: u})
+		return x.encoder.Encode(u)
+	}
+	last, perr := x.pollUpload(ctx, u.Identifier())
+	if perr != nil {
+		return perr
+	}
+	x.writeReceipt(res.path, u, last)
+	return nil
+}
+
+// drain polls batch-pending uploads in upload order, recording receipts.
+// It returns the first poll error encountered (polling continues).
+func (x *xfer) drain(c *cli.Context, pend []pendingUpload) error {
+	var first error
+	for _, p := range pend {
+		ctx, cancel := context.WithTimeout(c.Context, c.Duration("timeout"))
+		last, perr := x.pollUpload(ctx, p.up.Identifier())
+		cancel()
+		if perr != nil {
+			if first == nil {
+				first = perr
+			}
+			continue
+		}
+		x.writeReceipt(p.path, p.up, last)
+	}
+	return first
+}
+
 // Upload uploads files to the provider named by --to (see UploadFlags).
 // Provider commands (e.g. `gravl strava upload`) reuse it with --to preset.
 func Upload(c *cli.Context) error {
 	if c.Bool("batch-poll") && !c.Bool("poll") {
 		return errors.New("--batch-poll requires --poll")
 	}
-	fs := gravl.Runtime(c).Fs
-	enc := gravl.Runtime(c).Encoder
-	met := gravl.Runtime(c).Metrics
 	upd, err := uploader(c, c.String("to"))
 	if err != nil {
 		return err
 	}
 	x := xfer{
 		poller:   poller(c, upd),
-		metrics:  met,
-		encoder:  enc,
+		metrics:  gravl.Runtime(c).Metrics,
+		encoder:  gravl.Runtime(c).Encoder,
 		uploader: upd,
 		provider: c.String("to"),
 		receipts: c.String("receipts"),
 	}
-	batch := c.Bool("batch-poll")
-	type pending struct {
-		path string
-		up   api.Upload
-	}
-	var pend []pending
-
-	up := func(res *walkResult) error {
-		ctx, cancel := context.WithTimeout(c.Context, c.Duration("timeout"))
-		defer cancel()
-		var fp afero.File
-		fp, err = fs.Open(res.path)
-		if err != nil {
-			return err
-		}
-		defer fp.Close()
-		file := &api.File{
-			Name:     filepath.Base(res.path),
-			Filename: res.path,
-			Reader:   fp,
-			Format:   api.ToFormat(filepath.Ext(res.path)),
-		}
-		var u api.Upload
-		u, err = x.upload(ctx, file)
-		if err != nil {
-			return err
-		}
-		if c.Bool("poll") {
-			if batch {
-				// Defer polling until every file is uploaded; emit the
-				// upload response now (same contract as the non-poll path).
-				pend = append(pend, pending{path: res.path, up: u})
-				return enc.Encode(u)
-			}
-			last, err := x.pollUpload(ctx, u.Identifier())
-			if err != nil {
-				return err
-			}
-			x.writeReceipt(res.path, u, last)
-			return nil
-		}
-		if err = enc.Encode(u); err != nil {
-			return err
-		}
-		x.writeReceipt(res.path, u, u)
-		return nil
-	}
-
-	args := c.Args()
+	var pend []pendingUpload
 	var walkErr error
+	args := c.Args()
 	for i := 0; i < args.Len() && walkErr == nil; i++ {
 		wctx, wcancel := context.WithCancel(c.Context)
 		for res := range walk(wctx, c, args.Get(i)) {
@@ -259,26 +273,15 @@ func Upload(c *cli.Context) error {
 				break
 			}
 			log.Info().Str("file", res.path).Msg("uploading")
-			if err = up(res); err != nil {
-				walkErr = err
+			if uerr := x.uploadOne(c, res, c.Bool("batch-poll"), &pend); uerr != nil {
+				walkErr = uerr
 				break
 			}
 		}
 		wcancel()
 	}
-	// Batch mode: poll everything that was uploaded, in upload order, even
-	// if a later file failed.
-	for _, p := range pend {
-		ctx, cancel := context.WithTimeout(c.Context, c.Duration("timeout"))
-		last, perr := x.pollUpload(ctx, p.up.Identifier())
-		cancel()
-		if perr != nil {
-			if walkErr == nil {
-				walkErr = perr
-			}
-			continue
-		}
-		x.writeReceipt(p.path, p.up, last)
+	if derr := x.drain(c, pend); walkErr == nil {
+		walkErr = derr
 	}
 	return walkErr
 }
