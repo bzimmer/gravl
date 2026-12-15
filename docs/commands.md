@@ -1170,6 +1170,7 @@ $ gravl strava update [flags] ACTIVITY_ID (...) | -
 |gear|||Set the gear id for the activity|
 |sport|||Set the sport for the activity|
 |description|||Set the description for the activity|
+|private-note|||Set the private note for the activity|
 |hidden|||Hide the activity from the home dashboard|
 |no-hidden|||Display the activity on the home dashboard|
 |commute|||The activity is a commute|
