@@ -190,15 +190,39 @@ func flags() []cli.Flag {
 	}
 }
 
+// uploadAlias builds a provider-scoped upload command delegating to the
+// shared cp upload implementation with --to preset (hidden).
+func uploadAlias(provider string) *cli.Command {
+	fl := append([]cli.Flag{
+		&cli.StringFlag{
+			Name:   "to",
+			Value:  provider,
+			Hidden: true,
+		},
+	}, qp.UploadFlags()...)
+	return &cli.Command{
+		Name:        "upload",
+		Usage:       "Upload files to " + provider,
+		Description: "Upload one or more activity files (FIT, GPX, TCX) to " + provider + " (alias of `gravl cp upload --to " + provider + "`)",
+		ArgsUsage:   "{FILE | DIRECTORY} (...)",
+		Flags:       fl,
+		Action:      qp.Upload,
+	}
+}
+
 func commands() []*cli.Command {
+	ca := cyclinganalytics.Command()
+	ca.Subcommands = append(ca.Subcommands, uploadAlias(cyclinganalytics.Provider))
+	st := strava.Command()
+	st.Subcommands = append(st.Subcommands, uploadAlias(strava.Provider))
 	return []*cli.Command{
-		cyclinganalytics.Command(),
+		ca,
 		hammerhead.Command(),
 		manual.Manual(),
 		manual.EnvVars(),
 		qp.Command(),
 		rwgps.Command(),
-		strava.Command(),
+		st,
 		version.Command(),
 		zwift.Command(),
 	}

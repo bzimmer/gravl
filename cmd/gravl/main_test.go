@@ -18,8 +18,10 @@ import (
 	"github.com/urfave/cli/v2"
 
 	api "github.com/bzimmer/activity/strava"
+	"github.com/spf13/afero"
 
 	"github.com/bzimmer/gravl"
+	"github.com/bzimmer/gravl/internal/blackhole"
 )
 
 type fakeFaultError struct {
@@ -148,6 +150,51 @@ func TestProviderFactories(t *testing.T) {
 	}
 	app.Writer, app.ErrWriter = io.Discard, io.Discard
 	a.NoError(app.RunContext(t.Context(), []string{"gravl"}))
+}
+
+func TestProviderUploadAlias(t *testing.T) {
+	a := assert.New(t)
+
+	// upload subcommands exist only for providers with an uploader
+	saw := map[string]bool{}
+	for _, c := range commands() {
+		for _, s := range c.Subcommands {
+			if s.Name == "upload" {
+				saw[c.Name] = true
+			}
+		}
+	}
+	a.True(saw["strava"])
+	a.True(saw["cyclinganalytics"])
+	a.False(saw["zwift"])
+
+	// end-to-end: `gravl strava upload` delegates to the cp upload action
+	ctx, cancel := context.WithCancel(t.Context())
+	defer cancel()
+	app := newApp(cancel)
+	var stdout, stderr bytes.Buffer
+	app.Writer, app.ErrWriter = &stdout, &stderr
+	app.ExitErrHandler = func(*cli.Context, error) {}
+	origBefore := app.Before
+	app.Before = func(c *cli.Context) error {
+		if err := origBefore(c); err != nil {
+			return err
+		}
+		rt := gravl.Runtime(c)
+		rt.Uploaders["strava"] = blackhole.UploaderFunc
+		rt.Fs = afero.NewMemMapFs()
+		if err := rt.Fs.MkdirAll("/foo", 0755); err != nil {
+			return err
+		}
+		fp, err := rt.Fs.Create("/foo/a.fit")
+		if err != nil {
+			return err
+		}
+		return fp.Close()
+	}
+	err := app.RunContext(ctx, []string{"gravl", "strava", "upload", "--poll", "--interval", "1ms", "/foo/a.fit"})
+	a.NoError(err)
+	a.Contains(stdout.String(), "{}")
 }
 
 func TestEncoder(t *testing.T) {

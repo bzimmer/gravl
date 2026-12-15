@@ -26,6 +26,7 @@
 * [cyclinganalytics athlete](#cyclinganalytics-athlete)
 * [cyclinganalytics oauth](#cyclinganalytics-oauth)
 * [cyclinganalytics streamsets](#cyclinganalytics-streamsets)
+* [cyclinganalytics upload](#cyclinganalytics-upload)
 * [envvars](#envvars)
 * [hammerhead](#hammerhead)
 * [hammerhead activities](#hammerhead-activities)
@@ -53,6 +54,7 @@
 * [strava streams](#strava-streams)
 * [strava streamsets](#strava-streamsets)
 * [strava update](#strava-update)
+* [strava upload](#strava-upload)
 * [strava webhook](#strava-webhook)
 * [strava webhook list](#strava-webhook-list)
 * [strava webhook subscribe](#strava-webhook-subscribe)
@@ -229,10 +231,10 @@ $ gravl cp upload [flags] {FILE | DIRECTORY} (...)
 
 |Name|Aliases|EnvVars|Description|
 |-|-|-|-|
+|to|||Sink data provider|
 |rate-limit|||Minimum time interval between API request events (eg, 1ms, 2s, 5m, 3h)|
 |rate-burst|||Maximum burst size for API request events|
 |concurrency|||Maximum concurrent API queries|
-|to|||Sink data provider|
 |poll|||Continually check the status of the request until it is completed|
 |interval|||The amount of time to wait between polling for an updated status|
 |iterations|N||The max number of polling iterations to perform|
@@ -366,6 +368,36 @@ Query the CyclingAnalytics API for the set of available data streams that can be
 $ gravl cyclinganalytics streamsets [flags]
 ```
 
+
+
+### *cyclinganalytics upload*
+
+**Description**
+
+Upload one or more activity files (FIT, GPX, TCX) to cyclinganalytics (alias of `gravl cp upload --to cyclinganalytics`)
+
+
+
+**Syntax**
+
+```sh
+$ gravl cyclinganalytics upload [flags] {FILE | DIRECTORY} (...)
+```
+
+
+**Flags**
+
+|Name|Aliases|EnvVars|Description|
+|-|-|-|-|
+|to||||
+|rate-limit|||Minimum time interval between API request events (eg, 1ms, 2s, 5m, 3h)|
+|rate-burst|||Maximum burst size for API request events|
+|concurrency|||Maximum concurrent API queries|
+|poll|||Continually check the status of the request until it is completed|
+|interval|||The amount of time to wait between polling for an updated status|
+|iterations|N||The max number of polling iterations to perform|
+|batch-poll|||Upload all files first, then poll each upload to completion (requires --poll)|
+|receipts|||Append a JSON-lines receipt (file, provider, upload_id, activity_id) per completed upload to this path|
 
 
 ### *envvars*
@@ -1122,6 +1154,36 @@ $ gravl strava update [flags] ACTIVITY_ID (...) | -
 |no-commute|||The activity is not a commute|
 |trainer|||The activity was completed on a trainer|
 |no-trainer|||The activity was not completed on a trainer|
+
+
+### *strava upload*
+
+**Description**
+
+Upload one or more activity files (FIT, GPX, TCX) to strava (alias of `gravl cp upload --to strava`)
+
+
+
+**Syntax**
+
+```sh
+$ gravl strava upload [flags] {FILE | DIRECTORY} (...)
+```
+
+
+**Flags**
+
+|Name|Aliases|EnvVars|Description|
+|-|-|-|-|
+|to||||
+|rate-limit|||Minimum time interval between API request events (eg, 1ms, 2s, 5m, 3h)|
+|rate-burst|||Maximum burst size for API request events|
+|concurrency|||Maximum concurrent API queries|
+|poll|||Continually check the status of the request until it is completed|
+|interval|||The amount of time to wait between polling for an updated status|
+|iterations|N||The max number of polling iterations to perform|
+|batch-poll|||Upload all files first, then poll each upload to completion (requires --poll)|
+|receipts|||Append a JSON-lines receipt (file, provider, upload_id, activity_id) per completed upload to this path|
 
 
 ### *strava webhook*

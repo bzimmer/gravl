@@ -180,7 +180,9 @@ func (x *xfer) writeReceipt(file string, u, last api.Upload) {
 	}
 }
 
-func upload(c *cli.Context) error {
+// Upload uploads files to the provider named by --to (see UploadFlags).
+// Provider commands (e.g. `gravl strava upload`) reuse it with --to preset.
+func Upload(c *cli.Context) error {
 	if c.Bool("batch-poll") && !c.Bool("poll") {
 		return errors.New("--batch-poll requires --poll")
 	}
@@ -281,22 +283,33 @@ func upload(c *cli.Context) error {
 	return walkErr
 }
 
+// UploadFlags returns the flags shared by `cp upload` and the provider
+// upload aliases; callers add their own --to flag.
+func UploadFlags() []cli.Flag {
+	return append(flags(cfg{poll: true}),
+		&cli.BoolFlag{
+			Name:  "batch-poll",
+			Usage: "Upload all files first, then poll each upload to completion (requires --poll)",
+		},
+		&cli.StringFlag{
+			Name:  "receipts",
+			Usage: "Append a JSON-lines receipt (file, provider, upload_id, activity_id) per completed upload to this path",
+		})
+}
+
 func uploadCommand() *cli.Command {
 	return &cli.Command{
 		Name:        metricUpload,
 		Usage:       "Upload files to an activity platform",
 		Description: "Upload one or more activity files (FIT, GPX, TCX) to the specified platform",
 		ArgsUsage:   "{FILE | DIRECTORY} (...)",
-		Flags: append(flags(cfg{to: true, poll: true}),
-			&cli.BoolFlag{
-				Name:  "batch-poll",
-				Usage: "Upload all files first, then poll each upload to completion (requires --poll)",
-			},
+		Flags: append([]cli.Flag{
 			&cli.StringFlag{
-				Name:  "receipts",
-				Usage: "Append a JSON-lines receipt (file, provider, upload_id, activity_id) per completed upload to this path",
-			}),
-		Action: upload,
+				Name:  "to",
+				Usage: "Sink data provider",
+			},
+		}, UploadFlags()...),
+		Action: Upload,
 	}
 }
 
