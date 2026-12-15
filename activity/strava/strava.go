@@ -428,6 +428,7 @@ func updateFlags() []cli.Flag {
 		{"gear", "Set the gear id for the activity"},
 		{"sport", "Set the sport for the activity"},
 		{"description", "Set the description for the activity"},
+		{"private-note", "Set the private note for the activity"},
 	}
 	for i := range pairs {
 		name := pairs[i][0]
@@ -480,6 +481,11 @@ func updateCommand() *cli.Command { //nolint:gocognit
 					val := c.String("description")
 					update.Description = &val
 					met.IncrCounter([]string{Provider, c.Command.Name, "description"}, 1)
+				}
+				if c.IsSet("private-note") {
+					val := c.String("private-note")
+					update.PrivateNote = &val
+					met.IncrCounter([]string{Provider, c.Command.Name, "private-note"}, 1)
 				}
 				switch {
 				case c.IsSet("hidden") && c.IsSet("no-hidden"):

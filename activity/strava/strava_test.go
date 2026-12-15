@@ -364,6 +364,11 @@ func TestUpdate(t *testing.T) {
 		act := decoder(r)
 		a.Equal("foobar", *act.Description)
 	})
+	mux.HandleFunc("/activities/108", func(_ http.ResponseWriter, r *http.Request) {
+		a.Equal(http.MethodPut, r.Method)
+		act := decoder(r)
+		a.Equal("secret foobar", *act.PrivateNote)
+	})
 	mux.HandleFunc("/activities/104", func(_ http.ResponseWriter, r *http.Request) {
 		a.Equal(http.MethodPut, r.Method)
 		act := decoder(r)
@@ -404,6 +409,14 @@ func TestUpdate(t *testing.T) {
 		{
 			Name: "update description",
 			Args: []string{"gravl", "strava", "update", "--description", "foobar", "103"},
+		},
+		{
+			Name: "update private note",
+			Args: []string{"gravl", "strava", "update", "--private-note", "secret foobar", "108"},
+			Counters: map[string]int{
+				"gravl.strava.update":              1,
+				"gravl.strava.update.private-note": 1,
+			},
 		},
 		{
 			Name: "update name",
