@@ -2,7 +2,9 @@ package qp
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
+	"os"
 	"path/filepath"
 	"strconv"
 	"time"
@@ -78,6 +80,8 @@ type xfer struct {
 	uploader api.Uploader
 	poller   api.Poller
 	encoder  gravl.Encoder
+	provider string
+	receipts string
 }
 
 func (x *xfer) upload(ctx context.Context, export *api.File) (api.Upload, error) {
@@ -90,24 +94,96 @@ func (x *xfer) upload(ctx context.Context, export *api.File) (api.Upload, error)
 }
 
 func (x *xfer) poll(ctx context.Context, uploadID api.UploadID) error {
+	_, err := x.pollUpload(ctx, uploadID)
+	return err
+}
+
+// pollUpload polls to completion, encoding each iteration, and returns the
+// last upload status observed (nil if the poller yielded nothing).
+func (x *xfer) pollUpload(ctx context.Context, uploadID api.UploadID) (api.Upload, error) {
 	ctx, cancel := context.WithCancel(ctx)
 	defer cancel()
+	var last api.Upload
 	i := 0
 	for res := range x.poller.Poll(ctx, uploadID) {
 		if res.Err != nil {
-			return res.Err
+			return last, res.Err
 		}
 		x.metrics.IncrCounter([]string{metricUpload, "poll"}, 1)
 		log.Info().Int("iteration", i).Int64("id", int64(res.Upload.Identifier())).Msg("poll")
 		if err := x.encoder.Encode(res.Upload); err != nil {
-			return err
+			return last, err
 		}
+		last = res.Upload
 		i++
 	}
-	return nil
+	return last, nil
+}
+
+type receipt struct {
+	File       string    `json:"file"`
+	Provider   string    `json:"provider"`
+	UploadID   int64     `json:"upload_id"`
+	ActivityID int64     `json:"activity_id,omitempty"`
+	Timestamp  time.Time `json:"timestamp"`
+}
+
+// activityIDOf extracts activity_id from an upload's JSON representation
+// (provider upload types do not share a common accessor).
+func activityIDOf(u api.Upload) int64 {
+	if u == nil {
+		return 0
+	}
+	b, err := json.Marshal(u)
+	if err != nil {
+		return 0
+	}
+	var m map[string]any
+	if json.Unmarshal(b, &m) != nil {
+		return 0
+	}
+	switch v := m["activity_id"].(type) {
+	case float64:
+		return int64(v)
+	case int64:
+		return v
+	}
+	return 0
+}
+
+// writeReceipt appends one JSON-lines receipt for a completed upload.
+// Receipt failures are logged, never fatal: the upload itself succeeded.
+func (x *xfer) writeReceipt(file string, u, last api.Upload) {
+	if x.receipts == "" || u == nil {
+		return
+	}
+	r := receipt{
+		File:       file,
+		Provider:   x.provider,
+		UploadID:   int64(u.Identifier()),
+		ActivityID: activityIDOf(last),
+		Timestamp:  time.Now().UTC(),
+	}
+	b, err := json.Marshal(r)
+	if err != nil {
+		log.Warn().Err(err).Str("file", file).Msg("receipt")
+		return
+	}
+	fp, err := os.OpenFile(x.receipts, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
+	if err != nil {
+		log.Warn().Err(err).Str("file", file).Msg("receipt")
+		return
+	}
+	defer fp.Close()
+	if _, err = fp.Write(append(b, '\n')); err != nil {
+		log.Warn().Err(err).Str("file", file).Msg("receipt")
+	}
 }
 
 func upload(c *cli.Context) error {
+	if c.Bool("batch-poll") && !c.Bool("poll") {
+		return errors.New("--batch-poll requires --poll")
+	}
 	fs := gravl.Runtime(c).Fs
 	enc := gravl.Runtime(c).Encoder
 	met := gravl.Runtime(c).Metrics
@@ -120,7 +196,15 @@ func upload(c *cli.Context) error {
 		metrics:  met,
 		encoder:  enc,
 		uploader: upd,
+		provider: c.String("to"),
+		receipts: c.String("receipts"),
 	}
+	batch := c.Bool("batch-poll")
+	type pending struct {
+		path string
+		up   api.Upload
+	}
+	var pend []pending
 
 	up := func(res *walkResult) error {
 		ctx, cancel := context.WithTimeout(c.Context, c.Duration("timeout"))
@@ -143,15 +227,30 @@ func upload(c *cli.Context) error {
 			return err
 		}
 		if c.Bool("poll") {
-			return x.poll(ctx, u.Identifier())
+			if batch {
+				// Defer polling until every file is uploaded; emit the
+				// upload response now (same contract as the non-poll path).
+				pend = append(pend, pending{path: res.path, up: u})
+				return enc.Encode(u)
+			}
+			last, err := x.pollUpload(ctx, u.Identifier())
+			if err != nil {
+				return err
+			}
+			x.writeReceipt(res.path, u, last)
+			return nil
 		}
-		return enc.Encode(u)
+		if err = enc.Encode(u); err != nil {
+			return err
+		}
+		x.writeReceipt(res.path, u, u)
+		return nil
 	}
 
 	args := c.Args()
-	for i := 0; i < args.Len(); i++ {
+	var walkErr error
+	for i := 0; i < args.Len() && walkErr == nil; i++ {
 		wctx, wcancel := context.WithCancel(c.Context)
-		var walkErr error
 		for res := range walk(wctx, c, args.Get(i)) {
 			if res.err != nil {
 				walkErr = res.err
@@ -164,11 +263,22 @@ func upload(c *cli.Context) error {
 			}
 		}
 		wcancel()
-		if walkErr != nil {
-			return walkErr
-		}
 	}
-	return nil
+	// Batch mode: poll everything that was uploaded, in upload order, even
+	// if a later file failed.
+	for _, p := range pend {
+		ctx, cancel := context.WithTimeout(c.Context, c.Duration("timeout"))
+		last, perr := x.pollUpload(ctx, p.up.Identifier())
+		cancel()
+		if perr != nil {
+			if walkErr == nil {
+				walkErr = perr
+			}
+			continue
+		}
+		x.writeReceipt(p.path, p.up, last)
+	}
+	return walkErr
 }
 
 func uploadCommand() *cli.Command {
@@ -177,8 +287,16 @@ func uploadCommand() *cli.Command {
 		Usage:       "Upload files to an activity platform",
 		Description: "Upload one or more activity files (FIT, GPX, TCX) to the specified platform",
 		ArgsUsage:   "{FILE | DIRECTORY} (...)",
-		Flags:       flags(cfg{to: true, poll: true}),
-		Action:      upload,
+		Flags: append(flags(cfg{to: true, poll: true}),
+			&cli.BoolFlag{
+				Name:  "batch-poll",
+				Usage: "Upload all files first, then poll each upload to completion (requires --poll)",
+			},
+			&cli.StringFlag{
+				Name:  "receipts",
+				Usage: "Append a JSON-lines receipt (file, provider, upload_id, activity_id) per completed upload to this path",
+			}),
+		Action: upload,
 	}
 }
 
@@ -407,25 +525,43 @@ gravl cp copy --from <exporter> --to <uploader> (ids)...
 gravl cp status --from <exporter> (ids)...
 */
 
+// providerFlags aggregates every provider's auth flags (all env-backed and
+// parseable here), but hides them from help: `gravl cp --help` should be
+// about transferring, not credentials. They remain visible on each
+// provider's own command help and via `gravl envvars`.
+func providerFlags() []cli.Flag {
+	var x []cli.Flag
+	for _, q := range [][]cli.Flag{
+		cyclinganalytics.AuthFlags(),
+		rwgps.AuthFlags(),
+		strava.AuthFlags(),
+		zwift.AuthFlags(),
+	} {
+		for _, f := range q {
+			switch f := f.(type) {
+			case *cli.StringFlag:
+				f.Hidden = true
+			case *cli.BoolFlag:
+				f.Hidden = true
+			case *cli.IntFlag:
+				f.Hidden = true
+			case *cli.DurationFlag:
+				f.Hidden = true
+			}
+			x = append(x, f)
+		}
+	}
+	return x
+}
+
 func Command() *cli.Command {
 	return &cli.Command{
 		Name:        "cp",
 		Aliases:     []string{"qp"},
 		Category:    "activity",
 		Usage:       "Manage the flow of activity between different platforms",
-		Description: "Copy and synchronize activities between different activity platforms (cp; qp is a backwards-compatible alias)",
-		Flags: func() []cli.Flag {
-			var x []cli.Flag
-			for _, q := range [][]cli.Flag{
-				cyclinganalytics.AuthFlags(),
-				rwgps.AuthFlags(),
-				strava.AuthFlags(),
-				zwift.AuthFlags(),
-			} {
-				x = append(x, q...)
-			}
-			return x
-		}(),
+		Description: "Copy and synchronize activities between different activity platforms (cp, meant to sound like Unix cp; qp is a backwards-compatible alias)",
+		Flags:       providerFlags(),
 		Subcommands: []*cli.Command{
 			copyCommand(),
 			exportCommand(),

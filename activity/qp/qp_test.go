@@ -4,6 +4,9 @@ import (
 	"bytes"
 	"encoding/json"
 	"io"
+	"os"
+	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -20,6 +23,7 @@ func command(_ *testing.T, _ string) *cli.Command {
 }
 
 func TestUpload(t *testing.T) {
+	receiptPath := filepath.Join(t.TempDir(), "receipts.jsonl")
 	tests := []*internal.Harness{
 		{
 			Name: "directory does not exist",
@@ -46,6 +50,66 @@ func TestUpload(t *testing.T) {
 				"gravl.walk.file.attempt":   1,
 				"gravl.walk.file.success":   1,
 				"gravl.upload.file.success": 1,
+			},
+		},
+		{
+			Name: "batch poll two files",
+			Args: []string{"gravl", "cp", "upload", "--to", "blackhole", "--poll", "--batch-poll", "--interval", "1ms", "/batch/"},
+			Before: func(c *cli.Context) error {
+				gravl.Runtime(c).Uploaders[blackhole.Provider] = blackhole.UploaderFunc
+				a := assert.New(t)
+				fs := gravl.Runtime(c).Fs
+				a.NoError(fs.MkdirAll("/batch", 0755))
+				for _, n := range []string{"a.fit", "b.fit"} {
+					fp, err := fs.Create("/batch/" + n)
+					a.NoError(err)
+					a.NoError(fp.Close())
+				}
+				return nil
+			},
+			Counters: map[string]int{
+				"gravl.walk.file.attempt":   2,
+				"gravl.walk.file.success":   2,
+				"gravl.upload.file.success": 2,
+				"gravl.upload.poll":         2,
+			},
+		},
+		{
+			Name: "batch poll requires poll",
+			Args: []string{"gravl", "cp", "upload", "--to", "blackhole", "--batch-poll", "/batch/"},
+			Err:  "--batch-poll requires --poll",
+		},
+		{
+			Name: "receipts recorded",
+			Args: []string{"gravl", "cp", "upload", "--to", "blackhole", "--poll", "--receipts", receiptPath, "/foo/"},
+			Before: func(c *cli.Context) error {
+				gravl.Runtime(c).Uploaders[blackhole.Provider] = blackhole.UploaderFunc
+				a := assert.New(t)
+				fs := gravl.Runtime(c).Fs
+				a.NoError(fs.MkdirAll("/foo/bar/Zwift/Activities", 0755))
+				fp, err := fs.Create("/foo/bar/Zwift/Activities/2021-10-01-08:12:13.fit")
+				a.NoError(err)
+				return fp.Close()
+			},
+			After: func(_ *cli.Context) error {
+				a := assert.New(t)
+				b, err := os.ReadFile(receiptPath)
+				a.NoError(err)
+				lines := strings.Split(strings.TrimSpace(string(b)), "\n")
+				a.Len(lines, 1)
+				var r map[string]any
+				a.NoError(json.Unmarshal([]byte(lines[0]), &r))
+				a.True(strings.HasSuffix(r["file"].(string), ".fit"), r["file"])
+				a.Equal("blackhole", r["provider"])
+				_, hasUploadID := r["upload_id"]
+				a.True(hasUploadID)
+				_, hasTS := r["timestamp"]
+				a.True(hasTS)
+				return nil
+			},
+			Counters: map[string]int{
+				"gravl.upload.file.success": 1,
+				"gravl.upload.poll":         1,
 			},
 		},
 	}
@@ -132,6 +196,26 @@ func TestCopy(t *testing.T) {
 		t.Run(tt.Name, func(t *testing.T) {
 			internal.Run(t, tt, nil, command)
 		})
+	}
+}
+
+func TestProviderFlagsHidden(t *testing.T) {
+	a := assert.New(t)
+	cmd := qp.Command()
+	a.NotEmpty(cmd.Flags)
+	for _, f := range cmd.Flags {
+		switch f := f.(type) {
+		case *cli.StringFlag:
+			a.True(f.Hidden, f.Name)
+		case *cli.BoolFlag:
+			a.True(f.Hidden, f.Name)
+		case *cli.IntFlag:
+			a.True(f.Hidden, f.Name)
+		case *cli.DurationFlag:
+			a.True(f.Hidden, f.Name)
+		default:
+			a.True(false, "unhandled flag type %T", f)
+		}
 	}
 }
 

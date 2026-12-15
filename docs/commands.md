@@ -69,7 +69,7 @@
 
 **Description**
 
-Copy and synchronize activities between different activity platforms (cp; qp is a backwards-compatible alias)
+Copy and synchronize activities between different activity platforms (cp, meant to sound like Unix cp; qp is a backwards-compatible alias)
 
 
 
@@ -236,6 +236,8 @@ $ gravl cp upload [flags] {FILE | DIRECTORY} (...)
 |poll|||Continually check the status of the request until it is completed|
 |interval|||The amount of time to wait between polling for an updated status|
 |iterations|N||The max number of polling iterations to perform|
+|batch-poll|||Upload all files first, then poll each upload to completion (requires --poll)|
+|receipts|||Append a JSON-lines receipt (file, provider, upload_id, activity_id) per completed upload to this path|
 
 
 ### *cyclinganalytics*

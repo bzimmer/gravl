@@ -26,9 +26,7 @@ func (u *uploadable) Done() bool {
 	return u.done
 }
 
-type blackhole struct {
-	status, statuscnt int
-}
+type blackhole struct{}
 
 func NewUploader() activity.Uploader {
 	return &blackhole{}
@@ -45,8 +43,7 @@ func (b *blackhole) Upload(_ context.Context, _ *activity.File) (activity.Upload
 
 // Status returns the processing status of a file
 func (b *blackhole) Status(_ context.Context, id activity.UploadID) (activity.Upload, error) {
-	defer func() { b.statuscnt++ }()
-	return &uploadable{id: id, done: b.status == b.statuscnt}, nil
+	return &uploadable{id: id, done: true}, nil
 }
 
 func (b *blackhole) Export(_ context.Context, activityID int64) (*activity.Export, error) {
