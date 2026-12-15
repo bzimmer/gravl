@@ -13,6 +13,13 @@
 |help|h||show help|
 
 ## Commands
+* [cp](#cp)
+* [cp copy](#cp-copy)
+* [cp export](#cp-export)
+* [cp list](#cp-list)
+* [cp providers](#cp-providers)
+* [cp status](#cp-status)
+* [cp upload](#cp-upload)
 * [cyclinganalytics](#cyclinganalytics)
 * [cyclinganalytics activities](#cyclinganalytics-activities)
 * [cyclinganalytics activity](#cyclinganalytics-activity)
@@ -27,13 +34,6 @@
 * [hammerhead oauth](#hammerhead-oauth)
 * [hammerhead refresh](#hammerhead-refresh)
 * [help](#help)
-* [qp](#qp)
-* [qp copy](#qp-copy)
-* [qp export](#qp-export)
-* [qp list](#qp-list)
-* [qp providers](#qp-providers)
-* [qp status](#qp-status)
-* [qp upload](#qp-upload)
 * [rwgps](#rwgps)
 * [rwgps activities](#rwgps-activities)
 * [rwgps activity](#rwgps-activity)
@@ -64,6 +64,179 @@
 * [zwift athlete](#zwift-athlete)
 * [zwift files](#zwift-files)
 * [zwift refresh](#zwift-refresh)
+
+### *cp*
+
+**Description**
+
+Copy and synchronize activities between different activity platforms (cp; qp is a backwards-compatible alias)
+
+
+
+**Flags**
+
+|Name|Aliases|EnvVars|Description|
+|-|-|-|-|
+|cyclinganalytics-client-id||CYCLINGANALYTICS_CLIENT_ID|CyclingAnalytics client id|
+|cyclinganalytics-client-secret||CYCLINGANALYTICS_CLIENT_SECRET|CyclingAnalytics client secret|
+|cyclinganalytics-access-token||CYCLINGANALYTICS_ACCESS_TOKEN|CyclingAnalytics access token|
+|cyclinganalytics-refresh-token||CYCLINGANALYTICS_REFRESH_TOKEN|CyclingAnalytics refresh token|
+|rwgps-client-id||RWGPS_CLIENT_ID|RideWithGPS client id|
+|rwgps-access-token||RWGPS_ACCESS_TOKEN|RideWithGPS access token|
+|strava-client-id||STRAVA_CLIENT_ID|Strava client id|
+|strava-client-secret||STRAVA_CLIENT_SECRET|Strava client secret|
+|strava-refresh-token||STRAVA_REFRESH_TOKEN|Strava refresh token|
+|zwift-username||ZWIFT_USERNAME|Zwift username|
+|zwift-password||ZWIFT_PASSWORD|Zwift password|
+
+
+### *cp copy*
+
+**Description**
+
+Copy an activity from a source to a destination
+
+
+
+**Syntax**
+
+```sh
+$ gravl cp copy [flags] --from <exporter> --to <uploader> id [id, ...]
+```
+
+
+**Flags**
+
+|Name|Aliases|EnvVars|Description|
+|-|-|-|-|
+|rate-limit|||Minimum time interval between API request events (eg, 1ms, 2s, 5m, 3h)|
+|rate-burst|||Maximum burst size for API request events|
+|concurrency|||Maximum concurrent API queries|
+|from|||Source data provider|
+|to|||Sink data provider|
+|overwrite|o||Overwrite the file if it exists; fail otherwise|
+|output|O||The filename to use for writing the contents of the export,
+if not specified the contents are streamed to stdout|
+|poll|||Continually check the status of the request until it is completed|
+|interval|||The amount of time to wait between polling for an updated status|
+|iterations|N||The max number of polling iterations to perform|
+
+
+### *cp export*
+
+**Description**
+
+Export an activity from the source
+
+
+
+**Syntax**
+
+```sh
+$ gravl cp export [flags]
+```
+
+
+**Flags**
+
+|Name|Aliases|EnvVars|Description|
+|-|-|-|-|
+|rate-limit|||Minimum time interval between API request events (eg, 1ms, 2s, 5m, 3h)|
+|rate-burst|||Maximum burst size for API request events|
+|concurrency|||Maximum concurrent API queries|
+|from|||Source data provider|
+|overwrite|o||Overwrite the file if it exists; fail otherwise|
+|output|O||The filename to use for writing the contents of the export,
+if not specified the contents are streamed to stdout|
+
+
+### *cp list*
+
+**Description**
+
+List the files suitable for uploading
+
+
+
+**Syntax**
+
+```sh
+$ gravl cp list [flags] {FILE | DIRECTORY} (...)
+```
+
+
+
+### *cp providers*
+
+**Description**
+
+Return the set of active exporters and uploaders
+
+
+
+**Syntax**
+
+```sh
+$ gravl cp providers [flags]
+```
+
+
+
+### *cp status*
+
+**Description**
+
+Check the status of an upload
+
+
+
+**Syntax**
+
+```sh
+$ gravl cp status [flags] UPLOAD_ID (...)
+```
+
+
+**Flags**
+
+|Name|Aliases|EnvVars|Description|
+|-|-|-|-|
+|rate-limit|||Minimum time interval between API request events (eg, 1ms, 2s, 5m, 3h)|
+|rate-burst|||Maximum burst size for API request events|
+|concurrency|||Maximum concurrent API queries|
+|to|||Sink data provider|
+|poll|||Continually check the status of the request until it is completed|
+|interval|||The amount of time to wait between polling for an updated status|
+|iterations|N||The max number of polling iterations to perform|
+
+
+### *cp upload*
+
+**Description**
+
+Upload one or more activity files (FIT, GPX, TCX) to the specified platform
+
+
+
+**Syntax**
+
+```sh
+$ gravl cp upload [flags] {FILE | DIRECTORY} (...)
+```
+
+
+**Flags**
+
+|Name|Aliases|EnvVars|Description|
+|-|-|-|-|
+|rate-limit|||Minimum time interval between API request events (eg, 1ms, 2s, 5m, 3h)|
+|rate-burst|||Maximum burst size for API request events|
+|concurrency|||Maximum concurrent API queries|
+|to|||Sink data provider|
+|poll|||Continually check the status of the request until it is completed|
+|interval|||The amount of time to wait between polling for an updated status|
+|iterations|N||The max number of polling iterations to perform|
+
 
 ### *cyclinganalytics*
 
@@ -346,236 +519,6 @@ Shows a list of commands or help for one command
 $ gravl help [flags] [command]
 ```
 
-
-
-### *qp*
-
-**Description**
-
-Copy and synchronize activities between different activity platforms
-
-
-
-**Flags**
-
-|Name|Aliases|EnvVars|Description|
-|-|-|-|-|
-|cyclinganalytics-client-id||CYCLINGANALYTICS_CLIENT_ID|CyclingAnalytics client id|
-|cyclinganalytics-client-secret||CYCLINGANALYTICS_CLIENT_SECRET|CyclingAnalytics client secret|
-|cyclinganalytics-access-token||CYCLINGANALYTICS_ACCESS_TOKEN|CyclingAnalytics access token|
-|cyclinganalytics-refresh-token||CYCLINGANALYTICS_REFRESH_TOKEN|CyclingAnalytics refresh token|
-|rwgps-client-id||RWGPS_CLIENT_ID|RideWithGPS client id|
-|rwgps-access-token||RWGPS_ACCESS_TOKEN|RideWithGPS access token|
-|strava-client-id||STRAVA_CLIENT_ID|Strava client id|
-|strava-client-secret||STRAVA_CLIENT_SECRET|Strava client secret|
-|strava-refresh-token||STRAVA_REFRESH_TOKEN|Strava refresh token|
-|zwift-username||ZWIFT_USERNAME|Zwift username|
-|zwift-password||ZWIFT_PASSWORD|Zwift password|
-
-
-### *qp copy*
-
-**Description**
-
-Copy an activity from a source to a destination
-
-
-
-**Syntax**
-
-```sh
-$ gravl qp copy [flags] --from <exporter> --to <uploader> id [id, ...]
-```
-
-
-**Flags**
-
-|Name|Aliases|EnvVars|Description|
-|-|-|-|-|
-|rate-limit|||Minimum time interval between API request events (eg, 1ms, 2s, 5m, 3h)|
-|rate-burst|||Maximum burst size for API request events|
-|concurrency|||Maximum concurrent API queries|
-|from|||Source data provider|
-|to|||Sink data provider|
-|overwrite|o||Overwrite the file if it exists; fail otherwise|
-|output|O||The filename to use for writing the contents of the export,
-if not specified the contents are streamed to stdout|
-|poll|||Continually check the status of the request until it is completed|
-|interval|||The amount of time to wait between polling for an updated status|
-|iterations|N||The max number of polling iterations to perform|
-
-**Example**
-
-```sh
-$ gravl qp copy --from zwift --to cyclinganalytics 934398333398662432
-2021-10-28T06:25:55-07:00 INF created zwift client
-2021-10-28T06:25:55-07:00 INF created cyclinganalytics client
-2021-10-28T06:25:56-07:00 INF export exp=2021-10-26-18-19-39.fit id=934398333398662432
-2021-10-28T06:25:57-07:00 INF poll id=1067278367 iteration=0
-2021-10-28T06:26:00-07:00 INF poll id=1067278367 iteration=1
-2021-10-28T06:26:00-07:00 INF counters count=1 metric=gravl.upload.file.success
-2021-10-28T06:26:00-07:00 INF counters count=2 metric=gravl.upload.poll
-2021-10-28T06:26:00-07:00 INF samples count=1 max=4.181048393249512 mean=4.181048393249512 metric=gravl.runtime min=4.181048393249512 stddev=0
-```
-
-```sh
-$ gravl qp copy --from zwift --to cyclinganalytics 934398333398662432
-2021-10-28T06:34:06-07:00 INF created zwift client
-2021-10-28T06:34:06-07:00 INF created cyclinganalytics client
-2021-10-28T06:34:07-07:00 INF export exp=2021-10-26-18-19-39.fit id=934398333398662432
-2021-10-28T06:34:08-07:00 INF poll id=9819686356 iteration=0
-{
- "upload_id": 9819686356,
- "status": "processing",
- "ride_id": 0,
- "user_id": 1603544,
- "format": "fit",
- "datetime": "2021-10-28T13:34:09",
- "filename": "2021-10-26-18-19-39.fit",
- "size": 113324,
- "error": "",
- "error_code": ""
-}
-2021-10-28T06:34:10-07:00 INF poll id=9819686356 iteration=1
-{
- "upload_id": 9819686356,
- "status": "error",
- "ride_id": 0,
- "user_id": 1603544,
- "format": "fit",
- "datetime": "2021-10-28T13:34:09",
- "filename": "2021-10-26-18-19-39.fit",
- "size": 113324,
- "error": "The ride already exists: 894091983723",
- "error_code": "duplicate_ride"
-}
-2021-10-28T06:34:10-07:00 INF counters count=2 metric=gravl.upload.poll
-2021-10-28T06:34:10-07:00 INF counters count=1 metric=gravl.upload.file.success
-2021-10-28T06:34:10-07:00 INF samples count=1 max=3.807884454727173 mean=3.807884454727173 metric=gravl.runtime min=3.807884454727173 stddev=0
-```
-
-
-### *qp export*
-
-**Description**
-
-Export an activity from the source
-
-
-
-**Syntax**
-
-```sh
-$ gravl qp export [flags]
-```
-
-
-**Flags**
-
-|Name|Aliases|EnvVars|Description|
-|-|-|-|-|
-|rate-limit|||Minimum time interval between API request events (eg, 1ms, 2s, 5m, 3h)|
-|rate-burst|||Maximum burst size for API request events|
-|concurrency|||Maximum concurrent API queries|
-|from|||Source data provider|
-|overwrite|o||Overwrite the file if it exists; fail otherwise|
-|output|O||The filename to use for writing the contents of the export,
-if not specified the contents are streamed to stdout|
-
-**Example**
-
-If neither `-o` or `-O` are specified the contents of the file are written to stdout.
-If `-o` is specified, the file will be written to disk using the name provided by Strava, even if it already exists locally.
-If `-O` is specified, the file will be written to disk using the name provided by the flag. It will not overwrite an existing
-file unless `-o` was also specified.
-
-
-### *qp list*
-
-**Description**
-
-List the files suitable for uploading
-
-
-
-**Syntax**
-
-```sh
-$ gravl qp list [flags] {FILE | DIRECTORY} (...)
-```
-
-
-
-### *qp providers*
-
-**Description**
-
-Return the set of active exporters and uploaders
-
-
-
-**Syntax**
-
-```sh
-$ gravl qp providers [flags]
-```
-
-
-
-### *qp status*
-
-**Description**
-
-Check the status of an upload
-
-
-
-**Syntax**
-
-```sh
-$ gravl qp status [flags] UPLOAD_ID (...)
-```
-
-
-**Flags**
-
-|Name|Aliases|EnvVars|Description|
-|-|-|-|-|
-|rate-limit|||Minimum time interval between API request events (eg, 1ms, 2s, 5m, 3h)|
-|rate-burst|||Maximum burst size for API request events|
-|concurrency|||Maximum concurrent API queries|
-|to|||Sink data provider|
-|poll|||Continually check the status of the request until it is completed|
-|interval|||The amount of time to wait between polling for an updated status|
-|iterations|N||The max number of polling iterations to perform|
-
-
-### *qp upload*
-
-**Description**
-
-Upload one or more activity files (FIT, GPX, TCX) to the specified platform
-
-
-
-**Syntax**
-
-```sh
-$ gravl qp upload [flags] {FILE | DIRECTORY} (...)
-```
-
-
-**Flags**
-
-|Name|Aliases|EnvVars|Description|
-|-|-|-|-|
-|rate-limit|||Minimum time interval between API request events (eg, 1ms, 2s, 5m, 3h)|
-|rate-burst|||Maximum burst size for API request events|
-|concurrency|||Maximum concurrent API queries|
-|to|||Sink data provider|
-|poll|||Continually check the status of the request until it is completed|
-|interval|||The amount of time to wait between polling for an updated status|
-|iterations|N||The max number of polling iterations to perform|
 
 
 ### *rwgps*

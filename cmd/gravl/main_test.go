@@ -105,7 +105,7 @@ func TestApp(t *testing.T) {
 	_, err = run(t, "-m", "--verbosity", "debug", "version")
 	a.NoError(err)
 
-	out, err = run(t, "-j", "qp", "providers")
+	out, err = run(t, "-j", "cp", "providers")
 	a.NoError(err)
 	var providers struct {
 		Exporters []string `json:"exporters"`
@@ -120,7 +120,7 @@ func TestApp(t *testing.T) {
 	for _, c := range commands() {
 		names = append(names, c.Name)
 	}
-	a.Subset(names, []string{"cyclinganalytics", "hammerhead", "qp", "rwgps", "strava", "version", "zwift"})
+	a.Subset(names, []string{"cyclinganalytics", "cp", "hammerhead", "rwgps", "strava", "version", "zwift"})
 }
 
 func TestProviderFactories(t *testing.T) {

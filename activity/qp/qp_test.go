@@ -23,7 +23,7 @@ func TestUpload(t *testing.T) {
 	tests := []*internal.Harness{
 		{
 			Name: "directory does not exist",
-			Args: []string{"gravl", "qp", "upload", "--to", "blackhole", "/bad/path"},
+			Args: []string{"gravl", "cp", "upload", "--to", "blackhole", "/bad/path"},
 			Err:  "does not exist",
 			Before: func(c *cli.Context) error {
 				gravl.Runtime(c).Uploaders[blackhole.Provider] = blackhole.UploaderFunc
@@ -32,7 +32,7 @@ func TestUpload(t *testing.T) {
 		},
 		{
 			Name: "one file",
-			Args: []string{"gravl", "qp", "upload", "--to", "blackhole", "/foo/"},
+			Args: []string{"gravl", "cp", "upload", "--to", "blackhole", "/foo/"},
 			Before: func(c *cli.Context) error {
 				gravl.Runtime(c).Uploaders[blackhole.Provider] = blackhole.UploaderFunc
 				a := assert.New(t)
@@ -61,7 +61,7 @@ func TestStatus(t *testing.T) {
 	tests := []*internal.Harness{
 		{
 			Name: "status",
-			Args: []string{"gravl", "qp", "status", "--to", "blackhole", "88191"},
+			Args: []string{"gravl", "cp", "status", "--to", "blackhole", "88191"},
 			Before: func(c *cli.Context) error {
 				gravl.Runtime(c).Uploaders[blackhole.Provider] = blackhole.UploaderFunc
 				return nil
@@ -72,7 +72,7 @@ func TestStatus(t *testing.T) {
 		},
 		{
 			Name: "unknown uploader",
-			Args: []string{"gravl", "qp", "status", "--to", "nowhere", "9988272"},
+			Args: []string{"gravl", "cp", "status", "--to", "nowhere", "9988272"},
 			Err:  "unknown uploader",
 		},
 	}
@@ -88,12 +88,12 @@ func TestExport(t *testing.T) {
 	tests := []*internal.Harness{
 		{
 			Name: "unknown exporter",
-			Args: []string{"gravl", "qp", "export", "--from", "nowhere", "882733"},
+			Args: []string{"gravl", "cp", "export", "--from", "nowhere", "882733"},
 			Err:  "unknown exporter",
 		},
 		{
 			Name: "export",
-			Args: []string{"gravl", "qp", "export", "--from", "blackhole", "61292794933"},
+			Args: []string{"gravl", "cp", "export", "--from", "blackhole", "61292794933"},
 			Before: func(c *cli.Context) error {
 				gravl.Runtime(c).Exporters[blackhole.Provider] = blackhole.ExporterFunc
 				return nil
@@ -115,7 +115,7 @@ func TestCopy(t *testing.T) {
 	tests := []*internal.Harness{
 		{
 			Name: "export",
-			Args: []string{"gravl", "qp", "copy", "--from", "blackhole", "--to", "blackhole", "61292794933"},
+			Args: []string{"gravl", "cp", "copy", "--from", "blackhole", "--to", "blackhole", "61292794933"},
 			Before: func(c *cli.Context) error {
 				gravl.Runtime(c).Uploaders[blackhole.Provider] = blackhole.UploaderFunc
 				gravl.Runtime(c).Exporters[blackhole.Provider] = blackhole.ExporterFunc
