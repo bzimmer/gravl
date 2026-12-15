@@ -1,0 +1,13 @@
+# prek install puts the pre-commit hook in .git/hooks.
+default_install_hook_types = ["pre-commit"]
+
+[[repos]]
+repo = "local"
+
+[[repos.hooks]]
+entry          = "task build:lint"
+id             = "ci"
+language       = "system"
+name           = "ci"
+pass_filenames = false
+stages         = ["pre-commit"]
