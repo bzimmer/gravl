@@ -12,7 +12,15 @@ permissions:
 
 jobs:
 
+  build:
+    uses: bzimmer/actions/.github/workflows/build.yaml@main
+    with:
+      skipBuild: false
+      skipCoverage: false
+    secrets: inherit
+
   release:
+    needs: build
     uses: bzimmer/actions/.github/workflows/release.yaml@main
     with:
       publishDocker: true
