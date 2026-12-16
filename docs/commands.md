@@ -46,6 +46,7 @@
 * [strava activity](#strava-activity)
 * [strava athlete](#strava-athlete)
 * [strava create](#strava-create)
+* [strava delete](#strava-delete)
 * [strava oauth](#strava-oauth)
 * [strava photos](#strava-photos)
 * [strava ratelimits](#strava-ratelimits)
@@ -962,6 +963,22 @@ $ gravl strava create [flags]
 |no-competition|||Remove the competition tag|
 |for-a-cause|||Tag the activity as for a cause|
 |no-for-a-cause|||Remove the for a cause tag|
+
+
+### *strava delete*
+
+**Description**
+
+Delete activities owned by the authenticated athlete (irreversible)
+
+
+
+**Syntax**
+
+```sh
+$ gravl strava delete [flags] ACTIVITY_ID (...) | -
+```
+
 
 
 ### *strava oauth*
