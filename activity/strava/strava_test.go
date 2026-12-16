@@ -401,6 +401,24 @@ func TestUpdate(t *testing.T) {
 		a.False(*act.Tags.Recovery)
 		a.Nil(act.Tags.Competition)
 	})
+	mux.HandleFunc("/activities", func(w http.ResponseWriter, r *http.Request) {
+		a.Equal(http.MethodPost, r.Method)
+		var act api.ManualActivity
+		a.NoError(json.NewDecoder(r.Body).Decode(&act))
+		a.Equal("Devil's Challenge", act.Name)
+		a.Equal("Ride", act.SportType)
+		a.Equal("2001-09-09T06:30:00-05:00", act.StartDateLocal)
+		a.Equal(int64(2975), act.ElapsedTime)
+		a.NotNil(act.Distance)
+		a.Equal(25749.5, *act.Distance)
+		a.NotNil(act.Visibility)
+		a.Equal("only_me", *act.Visibility)
+		a.NotNil(act.Trainer)
+		a.False(*act.Trainer)
+		a.NotNil(act.Tags)
+		a.True(*act.Tags.WithPet)
+		a.NoError(json.NewEncoder(w).Encode(&api.Activity{ID: 42}))
+	})
 
 	tests := []*internal.Harness{
 		{
@@ -435,6 +453,20 @@ func TestUpdate(t *testing.T) {
 				"gravl.strava.update.with-pet":    1,
 				"gravl.strava.update.with-kid":    1,
 				"gravl.strava.update.no-recovery": 1,
+			},
+		},
+		{
+			Name: "create manual",
+			Args: []string{
+				"gravl", "strava", "create",
+				"--name", "Devil's Challenge", "--sport", "Ride",
+				"--start", "2001-09-09T06:30:00-05:00", "--elapsed", "49m35s",
+				"--distance", "25749.5", "--visibility", "only_me",
+				"--with-pet", "--no-trainer",
+			},
+			Counters: map[string]int{
+				"gravl.strava.create":          1,
+				"gravl.strava.create.with-pet": 1,
 			},
 		},
 		{

@@ -45,6 +45,7 @@
 * [strava activities](#strava-activities)
 * [strava activity](#strava-activity)
 * [strava athlete](#strava-athlete)
+* [strava create](#strava-create)
 * [strava oauth](#strava-oauth)
 * [strava photos](#strava-photos)
 * [strava ratelimits](#strava-ratelimits)
@@ -919,6 +920,48 @@ Query the Strava API for the authenticated athlete's profile and display their a
 $ gravl strava athlete [flags]
 ```
 
+
+
+### *strava create*
+
+**Description**
+
+Create a manual activity (no GPS or streams; upload a FIT/GPX for those via cp upload). Private notes are set afterwards with update.
+
+
+
+**Syntax**
+
+```sh
+$ gravl strava create [flags]
+```
+
+
+**Flags**
+
+|Name|Aliases|EnvVars|Description|
+|-|-|-|-|
+|name|||The name of the activity|
+|sport|||Sport type (Run, Ride, Swim, ...)|
+|start|||Start time (RFC3339 with offset)|
+|elapsed|||Elapsed time (e.g. 49m35s)|
+|distance|||Distance in meters|
+|description|||Description of the activity|
+|visibility|||Visibility: followers_only or only_me|
+|trainer|||Mark as a trainer (indoor) activity|
+|no-trainer|||Mark as not a trainer activity|
+|commute|||Mark as a commute|
+|no-commute|||Mark as not a commute|
+|with-pet|||Tag the activity as with pet|
+|no-with-pet|||Remove the with pet tag|
+|with-kid|||Tag the activity as with kid|
+|no-with-kid|||Remove the with kid tag|
+|recovery|||Tag the activity as recovery|
+|no-recovery|||Remove the recovery tag|
+|competition|||Tag the activity as competition|
+|no-competition|||Remove the competition tag|
+|for-a-cause|||Tag the activity as for a cause|
+|no-for-a-cause|||Remove the for a cause tag|
 
 
 ### *strava oauth*

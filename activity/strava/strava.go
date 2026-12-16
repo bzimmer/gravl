@@ -421,13 +421,23 @@ func activityCommand() *cli.Command {
 	}
 }
 
+const (
+	flagName        = "name"
+	flagSport       = "sport"
+	flagDescription = "description"
+	flagCommute     = "commute"
+	flagNoCommute   = "no-commute"
+	flagTrainer     = "trainer"
+	flagNoTrainer   = "no-trainer"
+)
+
 func updateFlags() []cli.Flag {
 	var flags []cli.Flag
 	var pairs = [][]string{
-		{"name", "Set the name for the activity"},
+		{flagName, "Set the name for the activity"},
 		{"gear", "Set the gear id for the activity"},
-		{"sport", "Set the sport for the activity"},
-		{"description", "Set the description for the activity"},
+		{flagSport, "Set the sport for the activity"},
+		{flagDescription, "Set the description for the activity"},
 		{"private-note", "Set the private note for the activity"},
 	}
 	for i := range pairs {
@@ -435,13 +445,28 @@ func updateFlags() []cli.Flag {
 		usage := pairs[i][1]
 		flags = append(flags, &cli.StringFlag{Name: name, Usage: usage})
 	}
-	pairs = [][]string{
+	flags = append(flags, boolFlags([][]string{
 		{"hidden", "Hide the activity from the home dashboard"},
 		{"no-hidden", "Display the activity on the home dashboard"},
-		{"commute", "The activity is a commute"},
-		{"no-commute", "The activity is not a commute"},
-		{"trainer", "The activity was completed on a trainer"},
-		{"no-trainer", "The activity was not completed on a trainer"},
+		{flagCommute, "The activity is a commute"},
+		{flagNoCommute, "The activity is not a commute"},
+		{flagTrainer, "The activity was completed on a trainer"},
+		{flagNoTrainer, "The activity was not completed on a trainer"},
+	})...)
+	flags = append(flags, tagFlags()...)
+	return flags
+}
+
+func boolFlags(pairs [][]string) []cli.Flag {
+	flags := make([]cli.Flag, 0, len(pairs))
+	for i := range pairs {
+		flags = append(flags, &cli.BoolFlag{Name: pairs[i][0], Usage: pairs[i][1]})
+	}
+	return flags
+}
+
+func tagFlags() []cli.Flag {
+	return boolFlags([][]string{
 		{"with-pet", "Tag the activity as with pet"},
 		{"no-with-pet", "Remove the with pet tag"},
 		{"with-kid", "Tag the activity as with kid"},
@@ -452,13 +477,91 @@ func updateFlags() []cli.Flag {
 		{"no-competition", "Remove the competition tag"},
 		{"for-a-cause", "Tag the activity as for a cause"},
 		{"no-for-a-cause", "Remove the for a cause tag"},
+	})
+}
+
+// boolPair resolves a --set/--no-set flag pair to a *bool (nil when unset).
+func boolPair(c *cli.Context, set, unset string) (*bool, error) {
+	switch {
+	case c.IsSet(set) && c.IsSet(unset):
+		return nil, fmt.Errorf("only one of %s or %s can be specified", set, unset)
+	case c.IsSet(set):
+		v := true
+		return &v, nil
+	case c.IsSet(unset):
+		v := false
+		return &v, nil
 	}
-	for i := range pairs {
-		name := pairs[i][0]
-		usage := pairs[i][1]
-		flags = append(flags, &cli.BoolFlag{Name: name, Usage: usage})
+	return nil, nil //nolint:nilnil // nil means unchanged
+}
+
+func create(c *cli.Context) error {
+	client := gravl.Runtime(c).Strava
+	ctx, cancel := context.WithTimeout(c.Context, c.Duration("timeout"))
+	defer cancel()
+	act := &strava.ManualActivity{
+		Name:           c.String(flagName),
+		SportType:      c.String(flagSport),
+		StartDateLocal: c.String("start"),
+		ElapsedTime:    int64(c.Duration("elapsed").Seconds()),
 	}
-	return flags
+	if c.IsSet(flagDescription) {
+		v := c.String(flagDescription)
+		act.Description = &v
+	}
+	if c.IsSet("distance") {
+		v := c.Float64("distance")
+		act.Distance = &v
+	}
+	if c.IsSet("visibility") {
+		v := c.String("visibility")
+		act.Visibility = &v
+	}
+	var err error
+	if act.Trainer, err = boolPair(c, flagTrainer, flagNoTrainer); err != nil {
+		return err
+	}
+	if act.Commute, err = boolPair(c, flagCommute, flagNoCommute); err != nil {
+		return err
+	}
+	if act.Tags, err = applyTags(c); err != nil {
+		return err
+	}
+	created, err := client.Activity.Create(ctx, act)
+	if err != nil {
+		return err
+	}
+	gravl.Runtime(c).Metrics.IncrCounter([]string{Provider, c.Command.Name}, 1)
+	return gravl.Runtime(c).Encoder.Encode(created)
+}
+
+func createFlags() []cli.Flag {
+	flags := []cli.Flag{
+		&cli.StringFlag{Name: flagName, Usage: "The name of the activity", Required: true},
+		&cli.StringFlag{Name: flagSport, Usage: "Sport type (Run, Ride, Swim, ...)", Required: true},
+		&cli.StringFlag{Name: "start", Usage: "Start time (RFC3339 with offset)", Required: true},
+		&cli.DurationFlag{Name: "elapsed", Usage: "Elapsed time (e.g. 49m35s)", Required: true},
+		&cli.Float64Flag{Name: "distance", Usage: "Distance in meters"},
+		&cli.StringFlag{Name: flagDescription, Usage: "Description of the activity"},
+		&cli.StringFlag{Name: "visibility", Usage: "Visibility: followers_only or only_me"},
+	}
+	flags = append(flags, boolFlags([][]string{
+		{flagTrainer, "Mark as a trainer (indoor) activity"},
+		{flagNoTrainer, "Mark as not a trainer activity"},
+		{flagCommute, "Mark as a commute"},
+		{flagNoCommute, "Mark as not a commute"},
+	})...)
+	return append(flags, tagFlags()...)
+}
+
+func createCommand() *cli.Command {
+	return &cli.Command{
+		Name:        "create",
+		Usage:       "Create a manual activity on Strava",
+		Description: "Create a manual activity (no GPS or streams; upload a FIT/GPX for those via cp upload). Private notes are set afterwards with update.",
+		Flags:       createFlags(),
+		Action:      create,
+	}
 }
 
 // applyTags builds the partial Strava tags update from the --with-pet /
@@ -507,25 +610,25 @@ func updateCommand() *cli.Command { //nolint:gocognit
 			met := gravl.Runtime(c).Metrics
 			return entity(c, func(ctx context.Context, client *strava.Client, id int64) (any, error) {
 				update := &strava.UpdatableActivity{ID: id}
-				if c.IsSet("name") {
-					val := c.String("name")
+				if c.IsSet(flagName) {
+					val := c.String(flagName)
 					update.Name = &val
-					met.IncrCounter([]string{Provider, c.Command.Name, "name"}, 1)
+					met.IncrCounter([]string{Provider, c.Command.Name, flagName}, 1)
 				}
-				if c.IsSet("sport") {
-					val := c.String("sport")
+				if c.IsSet(flagSport) {
+					val := c.String(flagSport)
 					update.SportType = &val
-					met.IncrCounter([]string{Provider, c.Command.Name, "sport"}, 1)
+					met.IncrCounter([]string{Provider, c.Command.Name, flagSport}, 1)
 				}
 				if c.IsSet("gear") {
 					val := c.String("gear")
 					update.GearID = &val
 					met.IncrCounter([]string{Provider, c.Command.Name, "gear"}, 1)
 				}
-				if c.IsSet("description") {
-					val := c.String("description")
+				if c.IsSet(flagDescription) {
+					val := c.String(flagDescription)
 					update.Description = &val
-					met.IncrCounter([]string{Provider, c.Command.Name, "description"}, 1)
+					met.IncrCounter([]string{Provider, c.Command.Name, flagDescription}, 1)
 				}
 				if c.IsSet("private-note") {
 					val := c.String("private-note")
@@ -545,28 +648,28 @@ func updateCommand() *cli.Command { //nolint:gocognit
 					met.IncrCounter([]string{Provider, c.Command.Name, "no-hidden"}, 1)
 				}
 				switch {
-				case c.IsSet("commute") && c.IsSet("no-commute"):
+				case c.IsSet(flagCommute) && c.IsSet(flagNoCommute):
 					return nil, errors.New("only one of commute or no-commute can be specified")
-				case c.IsSet("commute"):
+				case c.IsSet(flagCommute):
 					val := true
 					update.Commute = &val
-					met.IncrCounter([]string{Provider, c.Command.Name, "commute"}, 1)
-				case c.IsSet("no-commute"):
+					met.IncrCounter([]string{Provider, c.Command.Name, flagCommute}, 1)
+				case c.IsSet(flagNoCommute):
 					val := false
 					update.Commute = &val
-					met.IncrCounter([]string{Provider, c.Command.Name, "no-commute"}, 1)
+					met.IncrCounter([]string{Provider, c.Command.Name, flagNoCommute}, 1)
 				}
 				switch {
-				case c.IsSet("trainer") && c.IsSet("no-trainer"):
+				case c.IsSet(flagTrainer) && c.IsSet(flagNoTrainer):
 					return nil, errors.New("only one of trainer or no-trainer can be specified")
-				case c.IsSet("trainer"):
+				case c.IsSet(flagTrainer):
 					val := true
 					update.Trainer = &val
-					met.IncrCounter([]string{Provider, c.Command.Name, "trainer"}, 1)
-				case c.IsSet("no-trainer"):
+					met.IncrCounter([]string{Provider, c.Command.Name, flagTrainer}, 1)
+				case c.IsSet(flagNoTrainer):
 					val := false
 					update.Trainer = &val
-					met.IncrCounter([]string{Provider, c.Command.Name, "no-trainer"}, 1)
+					met.IncrCounter([]string{Provider, c.Command.Name, flagNoTrainer}, 1)
 				}
 				tags, err := applyTags(c)
 				if err != nil {
@@ -697,6 +800,7 @@ func Command() *cli.Command {
 			activitiesCommand(),
 			activityCommand(),
 			athleteCommand(),
+			createCommand(),
 			oauthCommand(),
 			photosCommand(),
 			ratelimitsCommand(),
