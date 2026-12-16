@@ -11,3 +11,14 @@ language       = "system"
 name           = "ci"
 pass_filenames = false
 stages         = ["pre-commit"]
+
+# Mirror of the CI verifications gate (gofmt/go mod tidy cleanliness),
+# which build:lint alone does not cover.
+[[repos.hooks]]
+args           = ["-c", "go mod tidy && git diff --exit-code -- go.mod go.sum && test -z \"$(gofmt -s -l .)\""]
+entry          = "bash"
+id             = "tidy"
+language       = "system"
+name           = "tidy"
+pass_filenames = false
+stages         = ["pre-commit"]
