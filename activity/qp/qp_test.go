@@ -78,6 +78,26 @@ func TestUpload(t *testing.T) {
 			},
 		},
 		{
+			Name: "receipts unwritable path is not fatal",
+			Args: []string{
+				"gravl", "cp", "upload", "--to", "blackhole", "--poll",
+				"--receipts", "/nonexistent-dir/receipts.jsonl", "/foo/",
+			},
+			Before: func(c *cli.Context) error {
+				gravl.Runtime(c).Uploaders[blackhole.Provider] = blackhole.UploaderFunc
+				a := assert.New(t)
+				fs := gravl.Runtime(c).Fs
+				a.NoError(fs.MkdirAll("/foo/bar/Zwift/Activities", 0755))
+				fp, err := fs.Create("/foo/bar/Zwift/Activities/2021-10-01-08:12:13.fit")
+				a.NoError(err)
+				return fp.Close()
+			},
+			Counters: map[string]int{
+				"gravl.upload.file.success": 1,
+				"gravl.upload.poll":         1,
+			},
+		},
+		{
 			Name: "batch poll requires poll",
 			Args: []string{"gravl", "cp", "upload", "--to", "blackhole", "--batch-poll", "/batch/"},
 			Err:  "--batch-poll requires --poll",
