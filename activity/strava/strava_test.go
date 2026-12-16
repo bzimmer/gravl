@@ -392,6 +392,15 @@ func TestUpdate(t *testing.T) {
 		a.False(*act.Commute)
 		a.False(*act.Trainer)
 	})
+	mux.HandleFunc("/activities/109", func(_ http.ResponseWriter, r *http.Request) {
+		a.Equal(http.MethodPut, r.Method)
+		act := decoder(r)
+		a.NotNil(act.Tags)
+		a.True(*act.Tags.WithPet)
+		a.True(*act.Tags.WithKid)
+		a.False(*act.Tags.Recovery)
+		a.Nil(act.Tags.Competition)
+	})
 
 	tests := []*internal.Harness{
 		{
@@ -416,6 +425,16 @@ func TestUpdate(t *testing.T) {
 			Counters: map[string]int{
 				"gravl.strava.update":              1,
 				"gravl.strava.update.private-note": 1,
+			},
+		},
+		{
+			Name: "update tags",
+			Args: []string{"gravl", "strava", "update", "--with-pet", "--with-kid", "--no-recovery", "109"},
+			Counters: map[string]int{
+				"gravl.strava.update":             1,
+				"gravl.strava.update.with-pet":    1,
+				"gravl.strava.update.with-kid":    1,
+				"gravl.strava.update.no-recovery": 1,
 			},
 		},
 		{

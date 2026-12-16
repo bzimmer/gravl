@@ -1154,6 +1154,16 @@ $ gravl strava update [flags] ACTIVITY_ID (...) | -
 |no-commute|||The activity is not a commute|
 |trainer|||The activity was completed on a trainer|
 |no-trainer|||The activity was not completed on a trainer|
+|with-pet|||Tag the activity as with pet|
+|no-with-pet|||Remove the with pet tag|
+|with-kid|||Tag the activity as with kid|
+|no-with-kid|||Remove the with kid tag|
+|recovery|||Tag the activity as recovery|
+|no-recovery|||Remove the recovery tag|
+|competition|||Tag the activity as competition|
+|no-competition|||Remove the competition tag|
+|for-a-cause|||Tag the activity as for a cause|
+|no-for-a-cause|||Remove the for a cause tag|
 
 
 ### *strava upload*

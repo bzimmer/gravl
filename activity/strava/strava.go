@@ -442,6 +442,16 @@ func updateFlags() []cli.Flag {
 		{"no-commute", "The activity is not a commute"},
 		{"trainer", "The activity was completed on a trainer"},
 		{"no-trainer", "The activity was not completed on a trainer"},
+		{"with-pet", "Tag the activity as with pet"},
+		{"no-with-pet", "Remove the with pet tag"},
+		{"with-kid", "Tag the activity as with kid"},
+		{"no-with-kid", "Remove the with kid tag"},
+		{"recovery", "Tag the activity as recovery"},
+		{"no-recovery", "Remove the recovery tag"},
+		{"competition", "Tag the activity as competition"},
+		{"no-competition", "Remove the competition tag"},
+		{"for-a-cause", "Tag the activity as for a cause"},
+		{"no-for-a-cause", "Remove the for a cause tag"},
 	}
 	for i := range pairs {
 		name := pairs[i][0]
@@ -449,6 +459,41 @@ func updateFlags() []cli.Flag {
 		flags = append(flags, &cli.BoolFlag{Name: name, Usage: usage})
 	}
 	return flags
+}
+
+// applyTags builds the partial Strava tags update from the --with-pet /
+// --with-kid / --recovery / --competition / --for-a-cause flag pairs
+// (and their --no- counterparts). Returns nil when no tag flag is set.
+func applyTags(c *cli.Context) (*strava.ActivityTags, error) {
+	met := gravl.Runtime(c).Metrics
+	var tags strava.ActivityTags
+	for _, tf := range []struct {
+		set, unset string
+		dst        **bool
+	}{
+		{set: "with-pet", unset: "no-with-pet", dst: &tags.WithPet},
+		{set: "with-kid", unset: "no-with-kid", dst: &tags.WithKid},
+		{set: "recovery", unset: "no-recovery", dst: &tags.Recovery},
+		{set: "competition", unset: "no-competition", dst: &tags.Competition},
+		{set: "for-a-cause", unset: "no-for-a-cause", dst: &tags.ForACause},
+	} {
+		switch {
+		case c.IsSet(tf.set) && c.IsSet(tf.unset):
+			return nil, fmt.Errorf("only one of %s or %s can be specified", tf.set, tf.unset)
+		case c.IsSet(tf.set):
+			val := true
+			*tf.dst = &val
+			met.IncrCounter([]string{Provider, c.Command.Name, tf.set}, 1)
+		case c.IsSet(tf.unset):
+			val := false
+			*tf.dst = &val
+			met.IncrCounter([]string{Provider, c.Command.Name, tf.unset}, 1)
+		}
+	}
+	if tags == (strava.ActivityTags{}) {
+		return nil, nil //nolint:nilnil // nil tags means unchanged
+	}
+	return &tags, nil
 }
 
 func updateCommand() *cli.Command { //nolint:gocognit
@@ -523,6 +568,11 @@ func updateCommand() *cli.Command { //nolint:gocognit
 					update.Trainer = &val
 					met.IncrCounter([]string{Provider, c.Command.Name, "no-trainer"}, 1)
 				}
+				tags, err := applyTags(c)
+				if err != nil {
+					return nil, err
+				}
+				update.Tags = tags
 				return client.Activity.Update(ctx, update)
 			})
 		},
