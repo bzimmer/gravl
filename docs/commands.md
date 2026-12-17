@@ -954,8 +954,6 @@ $ gravl strava create [flags]
 |no-commute|||Mark as not a commute|
 |with-pet|||Tag the activity as with pet|
 |no-with-pet|||Remove the with pet tag|
-|with-kid|||Tag the activity as with kid|
-|no-with-kid|||Remove the with kid tag|
 |recovery|||Tag the activity as recovery|
 |no-recovery|||Remove the recovery tag|
 |competition|||Tag the activity as competition|
@@ -1199,8 +1197,6 @@ $ gravl strava update [flags] ACTIVITY_ID (...) | -
 |no-trainer|||The activity was not completed on a trainer|
 |with-pet|||Tag the activity as with pet|
 |no-with-pet|||Remove the with pet tag|
-|with-kid|||Tag the activity as with kid|
-|no-with-kid|||Remove the with kid tag|
 |recovery|||Tag the activity as recovery|
 |no-recovery|||Remove the recovery tag|
 |competition|||Tag the activity as competition|

@@ -397,7 +397,6 @@ func TestUpdate(t *testing.T) {
 		act := decoder(r)
 		a.NotNil(act.Tags)
 		a.True(*act.Tags.WithPet)
-		a.True(*act.Tags.WithKid)
 		a.False(*act.Tags.Recovery)
 		a.Nil(act.Tags.Competition)
 	})
@@ -447,11 +446,10 @@ func TestUpdate(t *testing.T) {
 		},
 		{
 			Name: "update tags",
-			Args: []string{"gravl", "strava", "update", "--with-pet", "--with-kid", "--no-recovery", "109"},
+			Args: []string{"gravl", "strava", "update", "--with-pet", "--no-recovery", "109"},
 			Counters: map[string]int{
 				"gravl.strava.update":             1,
 				"gravl.strava.update.with-pet":    1,
-				"gravl.strava.update.with-kid":    1,
 				"gravl.strava.update.no-recovery": 1,
 			},
 		},

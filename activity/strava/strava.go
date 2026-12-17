@@ -469,8 +469,6 @@ func tagFlags() []cli.Flag {
 	return boolFlags([][]string{
 		{"with-pet", "Tag the activity as with pet"},
 		{"no-with-pet", "Remove the with pet tag"},
-		{"with-kid", "Tag the activity as with kid"},
-		{"no-with-kid", "Remove the with kid tag"},
 		{"recovery", "Tag the activity as recovery"},
 		{"no-recovery", "Remove the recovery tag"},
 		{"competition", "Tag the activity as competition"},
@@ -565,7 +563,7 @@ func createCommand() *cli.Command {
 }
 
 // applyTags builds the partial Strava tags update from the --with-pet /
-// --with-kid / --recovery / --competition / --for-a-cause flag pairs
+// --recovery / --competition / --for-a-cause flag pairs
 // (and their --no- counterparts). Returns nil when no tag flag is set.
 func applyTags(c *cli.Context) (*strava.ActivityTags, error) {
 	met := gravl.Runtime(c).Metrics
@@ -575,7 +573,6 @@ func applyTags(c *cli.Context) (*strava.ActivityTags, error) {
 		dst        **bool
 	}{
 		{set: "with-pet", unset: "no-with-pet", dst: &tags.WithPet},
-		{set: "with-kid", unset: "no-with-kid", dst: &tags.WithKid},
 		{set: "recovery", unset: "no-recovery", dst: &tags.Recovery},
 		{set: "competition", unset: "no-competition", dst: &tags.Competition},
 		{set: "for-a-cause", unset: "no-for-a-cause", dst: &tags.ForACause},
