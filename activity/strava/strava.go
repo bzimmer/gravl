@@ -599,23 +599,6 @@ func applyTags(c *cli.Context) (*strava.ActivityTags, error) {
 	return &tags, nil
 }
 
-func deleteCommand() *cli.Command {
-	return &cli.Command{
-		Name:        "delete",
-		Usage:       "Delete activities on Strava",
-		Description: "Delete activities owned by the authenticated athlete (irreversible)",
-		ArgsUsage:   activityArgsUsage,
-		Action: func(c *cli.Context) error {
-			return entity(c, func(ctx context.Context, client *strava.Client, id int64) (any, error) {
-				if err := client.Activity.Delete(ctx, id); err != nil {
-					return nil, err
-				}
-				return map[string]int64{"deleted": id}, nil
-			})
-		},
-	}
-}
-
 func updateCommand() *cli.Command { //nolint:gocognit
 	return &cli.Command{
 		Name:        "update",
@@ -818,7 +801,6 @@ func Command() *cli.Command {
 			activityCommand(),
 			athleteCommand(),
 			createCommand(),
-			deleteCommand(),
 			oauthCommand(),
 			photosCommand(),
 			ratelimitsCommand(),

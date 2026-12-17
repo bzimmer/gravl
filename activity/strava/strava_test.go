@@ -419,10 +419,6 @@ func TestUpdate(t *testing.T) {
 		a.True(*act.Tags.WithPet)
 		a.NoError(json.NewEncoder(w).Encode(&api.Activity{ID: 42}))
 	})
-	mux.HandleFunc("/activities/110", func(w http.ResponseWriter, r *http.Request) {
-		a.Equal(http.MethodDelete, r.Method)
-		w.WriteHeader(http.StatusNoContent)
-	})
 
 	tests := []*internal.Harness{
 		{
@@ -471,13 +467,6 @@ func TestUpdate(t *testing.T) {
 			Counters: map[string]int{
 				"gravl.strava.create":          1,
 				"gravl.strava.create.with-pet": 1,
-			},
-		},
-		{
-			Name: "delete activity",
-			Args: []string{"gravl", "strava", "delete", "110"},
-			Counters: map[string]int{
-				"gravl.strava.delete": 1,
 			},
 		},
 		{
