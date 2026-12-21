@@ -28,6 +28,9 @@
 * [cyclinganalytics streamsets](#cyclinganalytics-streamsets)
 * [cyclinganalytics upload](#cyclinganalytics-upload)
 * [envvars](#envvars)
+* [garmin](#garmin)
+* [garmin activities](#garmin-activities)
+* [garmin file](#garmin-file)
 * [hammerhead](#hammerhead)
 * [hammerhead activities](#hammerhead-activities)
 * [hammerhead activity](#hammerhead-activity)
@@ -415,6 +418,70 @@ Useful for creating a .env file for all possible environment variables
 $ gravl envvars [flags]
 ```
 
+
+
+### *garmin*
+
+**Description**
+
+Operations supported by Garmin's Personal API
+
+
+
+**Flags**
+
+|Name|Aliases|EnvVars|Description|
+|-|-|-|-|
+|garmin-api-key||GARMIN_PERSONAL_API_KEY|Garmin Personal API key (Garmin Connect, Settings, Personal API)|
+|rate-limit|||Minimum time interval between API request events (eg, 1ms, 2s, 5m, 3h)|
+|rate-burst|||Maximum burst size for API request events|
+|concurrency|||Maximum concurrent API queries|
+
+
+### *garmin activities*
+
+**Description**
+
+Query Garmin's Personal API for a list of activities, most recent first
+
+
+
+**Syntax**
+
+```sh
+$ gravl garmin activities [flags]
+```
+
+
+**Flags**
+
+|Name|Aliases|EnvVars|Description|
+|-|-|-|-|
+|count|N||The number of activities to query from Garmin|
+|start-date|||Return activities started on or after this date (YYYY-MM-DD)|
+
+
+### *garmin file*
+
+**Description**
+
+Download the original upload (normally FIT) of a Garmin activity by its ID. With a single ACTIVITY_ID and no --output, streams to stdout. With a single ACTIVITY_ID and --output FILE, writes to FILE. With multiple ACTIVITY_IDs, writes each to its own file; --output sets the destination directory.
+
+
+
+**Syntax**
+
+```sh
+$ gravl garmin file [flags] ACTIVITY_ID (...)
+```
+
+
+**Flags**
+
+|Name|Aliases|EnvVars|Description|
+|-|-|-|-|
+|overwrite|o||Overwrite the file if it exists; fail otherwise|
+|output|O||For a single ID: the filename to write; for multiple IDs: the directory to write files into|
 
 
 ### *hammerhead*

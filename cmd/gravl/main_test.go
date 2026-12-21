@@ -114,7 +114,7 @@ func TestApp(t *testing.T) {
 		Uploaders []string `json:"uploaders"`
 	}
 	a.NoError(json.Unmarshal([]byte(out), &providers))
-	a.ElementsMatch([]string{"strava", "zwift", "hammerhead"}, providers.Exporters)
+	a.ElementsMatch([]string{"strava", "zwift", "hammerhead", "garmin"}, providers.Exporters)
 	a.ElementsMatch([]string{"strava", "cyclinganalytics"}, providers.Uploaders)
 
 	// every command is registered
@@ -122,7 +122,7 @@ func TestApp(t *testing.T) {
 	for _, c := range commands() {
 		names = append(names, c.Name)
 	}
-	a.Subset(names, []string{"cyclinganalytics", "cp", "hammerhead", "rwgps", "strava", "version", "zwift"})
+	a.Subset(names, []string{"cyclinganalytics", "cp", "garmin", "hammerhead", "rwgps", "strava", "version", "zwift"})
 }
 
 func TestProviderFactories(t *testing.T) {

@@ -7,6 +7,7 @@ import (
 
 	"github.com/bzimmer/activity"
 	"github.com/bzimmer/activity/cyclinganalytics"
+	"github.com/bzimmer/activity/garmin"
 	"github.com/bzimmer/activity/hammerhead"
 	"github.com/bzimmer/activity/rwgps"
 	"github.com/bzimmer/activity/strava"
@@ -45,6 +46,7 @@ type Rt struct {
 	RideWithGPS      *rwgps.Client
 	CyclingAnalytics *cyclinganalytics.Client
 	Hammerhead       *hammerhead.Client
+	Garmin           *garmin.Client
 
 	// Endpoints
 	Endpoints map[string]oauth2.Endpoint

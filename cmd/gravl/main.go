@@ -25,6 +25,7 @@ import (
 
 	"github.com/bzimmer/gravl"
 	"github.com/bzimmer/gravl/activity/cyclinganalytics"
+	"github.com/bzimmer/gravl/activity/garmin"
 	"github.com/bzimmer/gravl/activity/hammerhead"
 	"github.com/bzimmer/gravl/activity/qp"
 	"github.com/bzimmer/gravl/activity/rwgps"
@@ -85,6 +86,13 @@ func initQP(c *cli.Context) error {
 			return nil, err
 		}
 		return gravl.Runtime(c).Hammerhead.Exporter(), nil
+	}
+	// garmin
+	gravl.Runtime(c).Exporters[garmin.Provider] = func(c *cli.Context) (activity.Exporter, error) {
+		if err := garmin.Before(c); err != nil {
+			return nil, err
+		}
+		return gravl.Runtime(c).Garmin.Exporter(), nil
 	}
 	return nil
 }
@@ -217,6 +225,7 @@ func commands() []*cli.Command {
 	st.Subcommands = append(st.Subcommands, uploadAlias(strava.Provider))
 	return []*cli.Command{
 		ca,
+		garmin.Command(),
 		hammerhead.Command(),
 		manual.Manual(),
 		manual.EnvVars(),
