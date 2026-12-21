@@ -584,6 +584,39 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#garmin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        garmin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#garmin-activities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        garmin activities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#garmin-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        garmin file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#hammerhead" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1240,6 +1273,39 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#garmin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        garmin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#garmin-activities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        garmin activities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#garmin-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        garmin file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#hammerhead" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1760,6 +1826,9 @@
 <li><a href="#cyclinganalytics-streamsets">cyclinganalytics streamsets</a></li>
 <li><a href="#cyclinganalytics-upload">cyclinganalytics upload</a></li>
 <li><a href="#envvars">envvars</a></li>
+<li><a href="#garmin">garmin</a></li>
+<li><a href="#garmin-activities">garmin activities</a></li>
+<li><a href="#garmin-file">garmin file</a></li>
 <li><a href="#hammerhead">hammerhead</a></li>
 <li><a href="#hammerhead-activities">hammerhead activities</a></li>
 <li><a href="#hammerhead-activity">hammerhead activity</a></li>
@@ -2396,6 +2465,108 @@
 <p><strong>Syntax</strong></p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>envvars<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
 </span></code></pre></div>
+<h3 id="garmin"><em>garmin</em></h3>
+<p><strong>Description</strong></p>
+<p>Operations supported by Garmin's Personal API</p>
+<p><strong>Flags</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Aliases</th>
+<th>EnvVars</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>garmin-api-key</td>
+<td></td>
+<td>GARMIN_PERSONAL_API_KEY</td>
+<td>Garmin Personal API key (Garmin Connect, Settings, Personal API)</td>
+</tr>
+<tr>
+<td>rate-limit</td>
+<td></td>
+<td></td>
+<td>Minimum time interval between API request events (eg, 1ms, 2s, 5m, 3h)</td>
+</tr>
+<tr>
+<td>rate-burst</td>
+<td></td>
+<td></td>
+<td>Maximum burst size for API request events</td>
+</tr>
+<tr>
+<td>concurrency</td>
+<td></td>
+<td></td>
+<td>Maximum concurrent API queries</td>
+</tr>
+</tbody>
+</table>
+<h3 id="garmin-activities"><em>garmin activities</em></h3>
+<p><strong>Description</strong></p>
+<p>Query Garmin's Personal API for a list of activities, most recent first</p>
+<p><strong>Syntax</strong></p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>garmin<span class="w"> </span>activities<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
+</span></code></pre></div>
+<p><strong>Flags</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Aliases</th>
+<th>EnvVars</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>count</td>
+<td>N</td>
+<td></td>
+<td>The number of activities to query from Garmin</td>
+</tr>
+<tr>
+<td>start-date</td>
+<td></td>
+<td></td>
+<td>Return activities started on or after this date (YYYY-MM-DD)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="garmin-file"><em>garmin file</em></h3>
+<p><strong>Description</strong></p>
+<p>Download the original upload (normally FIT) of a Garmin activity by its ID. With a single ACTIVITY_ID and no --output, streams to stdout. With a single ACTIVITY_ID and --output FILE, writes to FILE. With multiple ACTIVITY_IDs, writes each to its own file; --output sets the destination directory.</p>
+<p><strong>Syntax</strong></p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>garmin<span class="w"> </span>file<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span><span class="w"> </span>ACTIVITY_ID<span class="w"> </span><span class="o">(</span>...<span class="o">)</span>
+</span></code></pre></div>
+<p><strong>Flags</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Aliases</th>
+<th>EnvVars</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>overwrite</td>
+<td>o</td>
+<td></td>
+<td>Overwrite the file if it exists; fail otherwise</td>
+</tr>
+<tr>
+<td>output</td>
+<td>O</td>
+<td></td>
+<td>For a single ID: the filename to write; for multiple IDs: the directory to write files into</td>
+</tr>
+</tbody>
+</table>
 <h3 id="hammerhead"><em>hammerhead</em></h3>
 <p><strong>Description</strong></p>
 <p>Operations supported by the Hammerhead Karoo API</p>
@@ -2464,7 +2635,7 @@
 <p><strong>Description</strong></p>
 <p>Query the Hammerhead API for a list of activities for the authenticated athlete</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>hammerhead<span class="w"> </span>activities<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>hammerhead<span class="w"> </span>activities<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Flags</strong></p>
 <table>
@@ -2495,13 +2666,13 @@
 <p><strong>Description</strong></p>
 <p>Query the Hammerhead API for a specific activity by its ID</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>hammerhead<span class="w"> </span>activity<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>hammerhead<span class="w"> </span>activity<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
 </span></code></pre></div>
 <h3 id="hammerhead-file"><em>hammerhead file</em></h3>
 <p><strong>Description</strong></p>
 <p>Download the original FIT file for a specific Hammerhead activity by its ID. With a single ACTIVITY_ID and no --output, streams to stdout. With a single ACTIVITY_ID and --output FILE, writes to FILE. With multiple ACTIVITY_IDs, writes each to its own file; --output sets the destination directory.</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>hammerhead<span class="w"> </span>file<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span><span class="w"> </span>ACTIVITY_ID<span class="w"> </span><span class="o">(</span>...<span class="o">)</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>hammerhead<span class="w"> </span>file<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span><span class="w"> </span>ACTIVITY_ID<span class="w"> </span><span class="o">(</span>...<span class="o">)</span>
 </span></code></pre></div>
 <p><strong>Flags</strong></p>
 <table>
@@ -2532,7 +2703,7 @@
 <p><strong>Description</strong></p>
 <p>Start a local OAuth server to acquire access and refresh tokens for the specified provider</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>hammerhead<span class="w"> </span>oauth<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>hammerhead<span class="w"> </span>oauth<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Flags</strong></p>
 <table>
@@ -2563,13 +2734,13 @@
 <p><strong>Description</strong></p>
 <p>Exchange the existing refresh token for a new access and refresh token pair</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>hammerhead<span class="w"> </span>refresh<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>hammerhead<span class="w"> </span>refresh<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
 </span></code></pre></div>
 <h3 id="help"><em>help</em></h3>
 <p><strong>Description</strong></p>
 <p>Shows a list of commands or help for one command</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>$<span class="w"> </span>gravl<span class="w"> </span><span class="nb">help</span><span class="w"> </span><span class="o">[</span>flags<span class="o">]</span><span class="w"> </span><span class="o">[</span>command<span class="o">]</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>$<span class="w"> </span>gravl<span class="w"> </span><span class="nb">help</span><span class="w"> </span><span class="o">[</span>flags<span class="o">]</span><span class="w"> </span><span class="o">[</span>command<span class="o">]</span>
 </span></code></pre></div>
 <h3 id="rwgps"><em>rwgps</em></h3>
 <p><strong>Description</strong></p>
@@ -2621,7 +2792,7 @@
 <p><strong>Description</strong></p>
 <p>Query the RideWithGPS API for a list of trips for the authenticated athlete</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>rwgps<span class="w"> </span>activities<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>rwgps<span class="w"> </span>activities<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Flags</strong></p>
 <table>
@@ -2644,74 +2815,74 @@
 </table>
 <p><strong>Example</strong></p>
 <p>Query RideWithGPS activities with an optional count. The order of the activities is not guaranteed but generally they are returned most recent first.</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>rwgps<span class="w"> </span>activities<span class="w"> </span>-N<span class="w"> </span><span class="m">10</span>
-</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="m">2021</span>-02-20T14:31:23-08:00<span class="w"> </span>INF<span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nv">all</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="nv">count</span><span class="o">=</span><span class="m">10</span><span class="w"> </span><span class="nv">n</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="nv">start</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="nv">total</span><span class="o">=</span><span class="m">10</span>
-</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="m">2021</span>-02-20T14:31:23-08:00<span class="w"> </span>INF<span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nv">all</span><span class="o">=</span><span class="m">10</span><span class="w"> </span><span class="nv">count</span><span class="o">=</span><span class="m">10</span><span class="w"> </span><span class="nv">n</span><span class="o">=</span><span class="m">10</span><span class="w"> </span><span class="nv">start</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">total</span><span class="o">=</span><span class="m">10</span>
-</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="o">{</span>
-</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="w"> </span><span class="s2">"created_at"</span>:<span class="w"> </span><span class="s2">"2021-02-20T20:12:49Z"</span>,
-</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="w"> </span><span class="s2">"departed_at"</span>:<span class="w"> </span><span class="s2">"2021-02-20T18:39:22Z"</span>,
-</span><span id="__span-21-7"><a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="w"> </span><span class="s2">"description"</span>:<span class="w"> </span><span class="s2">""</span>,
-</span><span id="__span-21-8"><a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a><span class="w"> </span><span class="s2">"distance"</span>:<span class="w"> </span><span class="m">30741</span>.9,
-</span><span id="__span-21-9"><a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a><span class="w"> </span><span class="s2">"duration"</span>:<span class="w"> </span><span class="m">5593</span>,
-</span><span id="__span-21-10"><a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a><span class="w"> </span><span class="s2">"elevation_gain"</span>:<span class="w"> </span><span class="m">516</span>.281,
-</span><span id="__span-21-11"><a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a><span class="w"> </span><span class="s2">"elevation_loss"</span>:<span class="w"> </span><span class="m">521</span>.453,
-</span><span id="__span-21-12"><a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a><span class="w"> </span><span class="s2">"id"</span>:<span class="w"> </span><span class="m">62829442</span>,
-</span><span id="__span-21-13"><a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a><span class="w"> </span><span class="s2">"name"</span>:<span class="w"> </span><span class="s2">"2021/02/20"</span>,
-</span><span id="__span-21-14"><a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a><span class="w"> </span><span class="s2">"type"</span>:<span class="w"> </span><span class="s2">""</span>,
-</span><span id="__span-21-15"><a id="__codelineno-21-15" name="__codelineno-21-15" href="#__codelineno-21-15"></a><span class="w"> </span><span class="s2">"track_id"</span>:<span class="w"> </span><span class="s2">"60316d406b34d7693a3f015b"</span>,
-</span><span id="__span-21-16"><a id="__codelineno-21-16" name="__codelineno-21-16" href="#__codelineno-21-16"></a><span class="w"> </span><span class="s2">"updated_at"</span>:<span class="w"> </span><span class="s2">"2021-02-20T20:12:49Z"</span>,
-</span><span id="__span-21-17"><a id="__codelineno-21-17" name="__codelineno-21-17" href="#__codelineno-21-17"></a><span class="w"> </span><span class="s2">"user_id"</span>:<span class="w"> </span><span class="m">836</span>,
-</span><span id="__span-21-18"><a id="__codelineno-21-18" name="__codelineno-21-18" href="#__codelineno-21-18"></a><span class="w"> </span><span class="s2">"visibility"</span>:<span class="w"> </span><span class="m">1</span>,
-</span><span id="__span-21-19"><a id="__codelineno-21-19" name="__codelineno-21-19" href="#__codelineno-21-19"></a><span class="w"> </span><span class="s2">"first_lat"</span>:<span class="w"> </span><span class="m">47</span>.502655,
-</span><span id="__span-21-20"><a id="__codelineno-21-20" name="__codelineno-21-20" href="#__codelineno-21-20"></a><span class="w"> </span><span class="s2">"first_lng"</span>:<span class="w"> </span>-122.602798,
-</span><span id="__span-21-21"><a id="__codelineno-21-21" name="__codelineno-21-21" href="#__codelineno-21-21"></a><span class="w"> </span><span class="s2">"last_lat"</span>:<span class="w"> </span><span class="m">47</span>.502655,
-</span><span id="__span-21-22"><a id="__codelineno-21-22" name="__codelineno-21-22" href="#__codelineno-21-22"></a><span class="w"> </span><span class="s2">"last_lng"</span>:<span class="w"> </span>-122.602798
-</span><span id="__span-21-23"><a id="__codelineno-21-23" name="__codelineno-21-23" href="#__codelineno-21-23"></a><span class="o">}</span>
-</span><span id="__span-21-24"><a id="__codelineno-21-24" name="__codelineno-21-24" href="#__codelineno-21-24"></a>...
-</span><span id="__span-21-25"><a id="__codelineno-21-25" name="__codelineno-21-25" href="#__codelineno-21-25"></a><span class="o">{</span>
-</span><span id="__span-21-26"><a id="__codelineno-21-26" name="__codelineno-21-26" href="#__codelineno-21-26"></a><span class="w"> </span><span class="s2">"created_at"</span>:<span class="w"> </span><span class="s2">"2021-01-26T00:38:58Z"</span>,
-</span><span id="__span-21-27"><a id="__codelineno-21-27" name="__codelineno-21-27" href="#__codelineno-21-27"></a><span class="w"> </span><span class="s2">"departed_at"</span>:<span class="w"> </span><span class="s2">"2021-01-25T23:34:32Z"</span>,
-</span><span id="__span-21-28"><a id="__codelineno-21-28" name="__codelineno-21-28" href="#__codelineno-21-28"></a><span class="w"> </span><span class="s2">"description"</span>:<span class="w"> </span><span class="s2">""</span>,
-</span><span id="__span-21-29"><a id="__codelineno-21-29" name="__codelineno-21-29" href="#__codelineno-21-29"></a><span class="w"> </span><span class="s2">"distance"</span>:<span class="w"> </span><span class="m">25356</span>,
-</span><span id="__span-21-30"><a id="__codelineno-21-30" name="__codelineno-21-30" href="#__codelineno-21-30"></a><span class="w"> </span><span class="s2">"duration"</span>:<span class="w"> </span><span class="m">3851</span>,
-</span><span id="__span-21-31"><a id="__codelineno-21-31" name="__codelineno-21-31" href="#__codelineno-21-31"></a><span class="w"> </span><span class="s2">"elevation_gain"</span>:<span class="w"> </span><span class="m">403</span>.445,
-</span><span id="__span-21-32"><a id="__codelineno-21-32" name="__codelineno-21-32" href="#__codelineno-21-32"></a><span class="w"> </span><span class="s2">"elevation_loss"</span>:<span class="w"> </span><span class="m">400</span>.121,
-</span><span id="__span-21-33"><a id="__codelineno-21-33" name="__codelineno-21-33" href="#__codelineno-21-33"></a><span class="w"> </span><span class="s2">"id"</span>:<span class="w"> </span><span class="m">61904776</span>,
-</span><span id="__span-21-34"><a id="__codelineno-21-34" name="__codelineno-21-34" href="#__codelineno-21-34"></a><span class="w"> </span><span class="s2">"name"</span>:<span class="w"> </span><span class="s2">"2021/01/25"</span>,
-</span><span id="__span-21-35"><a id="__codelineno-21-35" name="__codelineno-21-35" href="#__codelineno-21-35"></a><span class="w"> </span><span class="s2">"type"</span>:<span class="w"> </span><span class="s2">""</span>,
-</span><span id="__span-21-36"><a id="__codelineno-21-36" name="__codelineno-21-36" href="#__codelineno-21-36"></a><span class="w"> </span><span class="s2">"track_id"</span>:<span class="w"> </span><span class="s2">"600f64a2fa348e8e23e2d546"</span>,
-</span><span id="__span-21-37"><a id="__codelineno-21-37" name="__codelineno-21-37" href="#__codelineno-21-37"></a><span class="w"> </span><span class="s2">"updated_at"</span>:<span class="w"> </span><span class="s2">"2021-01-26T00:38:58Z"</span>,
-</span><span id="__span-21-38"><a id="__codelineno-21-38" name="__codelineno-21-38" href="#__codelineno-21-38"></a><span class="w"> </span><span class="s2">"user_id"</span>:<span class="w"> </span><span class="m">836</span>,
-</span><span id="__span-21-39"><a id="__codelineno-21-39" name="__codelineno-21-39" href="#__codelineno-21-39"></a><span class="w"> </span><span class="s2">"visibility"</span>:<span class="w"> </span><span class="m">1</span>,
-</span><span id="__span-21-40"><a id="__codelineno-21-40" name="__codelineno-21-40" href="#__codelineno-21-40"></a><span class="w"> </span><span class="s2">"first_lat"</span>:<span class="w"> </span><span class="m">47</span>.502655,
-</span><span id="__span-21-41"><a id="__codelineno-21-41" name="__codelineno-21-41" href="#__codelineno-21-41"></a><span class="w"> </span><span class="s2">"first_lng"</span>:<span class="w"> </span>-122.602798,
-</span><span id="__span-21-42"><a id="__codelineno-21-42" name="__codelineno-21-42" href="#__codelineno-21-42"></a><span class="w"> </span><span class="s2">"last_lat"</span>:<span class="w"> </span><span class="m">47</span>.502655,
-</span><span id="__span-21-43"><a id="__codelineno-21-43" name="__codelineno-21-43" href="#__codelineno-21-43"></a><span class="w"> </span><span class="s2">"last_lng"</span>:<span class="w"> </span>-122.602798
-</span><span id="__span-21-44"><a id="__codelineno-21-44" name="__codelineno-21-44" href="#__codelineno-21-44"></a><span class="o">}</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>rwgps<span class="w"> </span>activities<span class="w"> </span>-N<span class="w"> </span><span class="m">10</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="m">2021</span>-02-20T14:31:23-08:00<span class="w"> </span>INF<span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nv">all</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="nv">count</span><span class="o">=</span><span class="m">10</span><span class="w"> </span><span class="nv">n</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="nv">start</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="nv">total</span><span class="o">=</span><span class="m">10</span>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="m">2021</span>-02-20T14:31:23-08:00<span class="w"> </span>INF<span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nv">all</span><span class="o">=</span><span class="m">10</span><span class="w"> </span><span class="nv">count</span><span class="o">=</span><span class="m">10</span><span class="w"> </span><span class="nv">n</span><span class="o">=</span><span class="m">10</span><span class="w"> </span><span class="nv">start</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">total</span><span class="o">=</span><span class="m">10</span>
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="o">{</span>
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="w"> </span><span class="s2">"created_at"</span>:<span class="w"> </span><span class="s2">"2021-02-20T20:12:49Z"</span>,
+</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="w"> </span><span class="s2">"departed_at"</span>:<span class="w"> </span><span class="s2">"2021-02-20T18:39:22Z"</span>,
+</span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a><span class="w"> </span><span class="s2">"description"</span>:<span class="w"> </span><span class="s2">""</span>,
+</span><span id="__span-23-8"><a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a><span class="w"> </span><span class="s2">"distance"</span>:<span class="w"> </span><span class="m">30741</span>.9,
+</span><span id="__span-23-9"><a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a><span class="w"> </span><span class="s2">"duration"</span>:<span class="w"> </span><span class="m">5593</span>,
+</span><span id="__span-23-10"><a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a><span class="w"> </span><span class="s2">"elevation_gain"</span>:<span class="w"> </span><span class="m">516</span>.281,
+</span><span id="__span-23-11"><a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a><span class="w"> </span><span class="s2">"elevation_loss"</span>:<span class="w"> </span><span class="m">521</span>.453,
+</span><span id="__span-23-12"><a id="__codelineno-23-12" name="__codelineno-23-12" href="#__codelineno-23-12"></a><span class="w"> </span><span class="s2">"id"</span>:<span class="w"> </span><span class="m">62829442</span>,
+</span><span id="__span-23-13"><a id="__codelineno-23-13" name="__codelineno-23-13" href="#__codelineno-23-13"></a><span class="w"> </span><span class="s2">"name"</span>:<span class="w"> </span><span class="s2">"2021/02/20"</span>,
+</span><span id="__span-23-14"><a id="__codelineno-23-14" name="__codelineno-23-14" href="#__codelineno-23-14"></a><span class="w"> </span><span class="s2">"type"</span>:<span class="w"> </span><span class="s2">""</span>,
+</span><span id="__span-23-15"><a id="__codelineno-23-15" name="__codelineno-23-15" href="#__codelineno-23-15"></a><span class="w"> </span><span class="s2">"track_id"</span>:<span class="w"> </span><span class="s2">"60316d406b34d7693a3f015b"</span>,
+</span><span id="__span-23-16"><a id="__codelineno-23-16" name="__codelineno-23-16" href="#__codelineno-23-16"></a><span class="w"> </span><span class="s2">"updated_at"</span>:<span class="w"> </span><span class="s2">"2021-02-20T20:12:49Z"</span>,
+</span><span id="__span-23-17"><a id="__codelineno-23-17" name="__codelineno-23-17" href="#__codelineno-23-17"></a><span class="w"> </span><span class="s2">"user_id"</span>:<span class="w"> </span><span class="m">836</span>,
+</span><span id="__span-23-18"><a id="__codelineno-23-18" name="__codelineno-23-18" href="#__codelineno-23-18"></a><span class="w"> </span><span class="s2">"visibility"</span>:<span class="w"> </span><span class="m">1</span>,
+</span><span id="__span-23-19"><a id="__codelineno-23-19" name="__codelineno-23-19" href="#__codelineno-23-19"></a><span class="w"> </span><span class="s2">"first_lat"</span>:<span class="w"> </span><span class="m">47</span>.502655,
+</span><span id="__span-23-20"><a id="__codelineno-23-20" name="__codelineno-23-20" href="#__codelineno-23-20"></a><span class="w"> </span><span class="s2">"first_lng"</span>:<span class="w"> </span>-122.602798,
+</span><span id="__span-23-21"><a id="__codelineno-23-21" name="__codelineno-23-21" href="#__codelineno-23-21"></a><span class="w"> </span><span class="s2">"last_lat"</span>:<span class="w"> </span><span class="m">47</span>.502655,
+</span><span id="__span-23-22"><a id="__codelineno-23-22" name="__codelineno-23-22" href="#__codelineno-23-22"></a><span class="w"> </span><span class="s2">"last_lng"</span>:<span class="w"> </span>-122.602798
+</span><span id="__span-23-23"><a id="__codelineno-23-23" name="__codelineno-23-23" href="#__codelineno-23-23"></a><span class="o">}</span>
+</span><span id="__span-23-24"><a id="__codelineno-23-24" name="__codelineno-23-24" href="#__codelineno-23-24"></a>...
+</span><span id="__span-23-25"><a id="__codelineno-23-25" name="__codelineno-23-25" href="#__codelineno-23-25"></a><span class="o">{</span>
+</span><span id="__span-23-26"><a id="__codelineno-23-26" name="__codelineno-23-26" href="#__codelineno-23-26"></a><span class="w"> </span><span class="s2">"created_at"</span>:<span class="w"> </span><span class="s2">"2021-01-26T00:38:58Z"</span>,
+</span><span id="__span-23-27"><a id="__codelineno-23-27" name="__codelineno-23-27" href="#__codelineno-23-27"></a><span class="w"> </span><span class="s2">"departed_at"</span>:<span class="w"> </span><span class="s2">"2021-01-25T23:34:32Z"</span>,
+</span><span id="__span-23-28"><a id="__codelineno-23-28" name="__codelineno-23-28" href="#__codelineno-23-28"></a><span class="w"> </span><span class="s2">"description"</span>:<span class="w"> </span><span class="s2">""</span>,
+</span><span id="__span-23-29"><a id="__codelineno-23-29" name="__codelineno-23-29" href="#__codelineno-23-29"></a><span class="w"> </span><span class="s2">"distance"</span>:<span class="w"> </span><span class="m">25356</span>,
+</span><span id="__span-23-30"><a id="__codelineno-23-30" name="__codelineno-23-30" href="#__codelineno-23-30"></a><span class="w"> </span><span class="s2">"duration"</span>:<span class="w"> </span><span class="m">3851</span>,
+</span><span id="__span-23-31"><a id="__codelineno-23-31" name="__codelineno-23-31" href="#__codelineno-23-31"></a><span class="w"> </span><span class="s2">"elevation_gain"</span>:<span class="w"> </span><span class="m">403</span>.445,
+</span><span id="__span-23-32"><a id="__codelineno-23-32" name="__codelineno-23-32" href="#__codelineno-23-32"></a><span class="w"> </span><span class="s2">"elevation_loss"</span>:<span class="w"> </span><span class="m">400</span>.121,
+</span><span id="__span-23-33"><a id="__codelineno-23-33" name="__codelineno-23-33" href="#__codelineno-23-33"></a><span class="w"> </span><span class="s2">"id"</span>:<span class="w"> </span><span class="m">61904776</span>,
+</span><span id="__span-23-34"><a id="__codelineno-23-34" name="__codelineno-23-34" href="#__codelineno-23-34"></a><span class="w"> </span><span class="s2">"name"</span>:<span class="w"> </span><span class="s2">"2021/01/25"</span>,
+</span><span id="__span-23-35"><a id="__codelineno-23-35" name="__codelineno-23-35" href="#__codelineno-23-35"></a><span class="w"> </span><span class="s2">"type"</span>:<span class="w"> </span><span class="s2">""</span>,
+</span><span id="__span-23-36"><a id="__codelineno-23-36" name="__codelineno-23-36" href="#__codelineno-23-36"></a><span class="w"> </span><span class="s2">"track_id"</span>:<span class="w"> </span><span class="s2">"600f64a2fa348e8e23e2d546"</span>,
+</span><span id="__span-23-37"><a id="__codelineno-23-37" name="__codelineno-23-37" href="#__codelineno-23-37"></a><span class="w"> </span><span class="s2">"updated_at"</span>:<span class="w"> </span><span class="s2">"2021-01-26T00:38:58Z"</span>,
+</span><span id="__span-23-38"><a id="__codelineno-23-38" name="__codelineno-23-38" href="#__codelineno-23-38"></a><span class="w"> </span><span class="s2">"user_id"</span>:<span class="w"> </span><span class="m">836</span>,
+</span><span id="__span-23-39"><a id="__codelineno-23-39" name="__codelineno-23-39" href="#__codelineno-23-39"></a><span class="w"> </span><span class="s2">"visibility"</span>:<span class="w"> </span><span class="m">1</span>,
+</span><span id="__span-23-40"><a id="__codelineno-23-40" name="__codelineno-23-40" href="#__codelineno-23-40"></a><span class="w"> </span><span class="s2">"first_lat"</span>:<span class="w"> </span><span class="m">47</span>.502655,
+</span><span id="__span-23-41"><a id="__codelineno-23-41" name="__codelineno-23-41" href="#__codelineno-23-41"></a><span class="w"> </span><span class="s2">"first_lng"</span>:<span class="w"> </span>-122.602798,
+</span><span id="__span-23-42"><a id="__codelineno-23-42" name="__codelineno-23-42" href="#__codelineno-23-42"></a><span class="w"> </span><span class="s2">"last_lat"</span>:<span class="w"> </span><span class="m">47</span>.502655,
+</span><span id="__span-23-43"><a id="__codelineno-23-43" name="__codelineno-23-43" href="#__codelineno-23-43"></a><span class="w"> </span><span class="s2">"last_lng"</span>:<span class="w"> </span>-122.602798
+</span><span id="__span-23-44"><a id="__codelineno-23-44" name="__codelineno-23-44" href="#__codelineno-23-44"></a><span class="o">}</span>
 </span></code></pre></div>
 <h3 id="rwgps-activity"><em>rwgps activity</em></h3>
 <p><strong>Description</strong></p>
 <p>Query the RideWithGPS API for a specific trip by its ID</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>rwgps<span class="w"> </span>activity<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>rwgps<span class="w"> </span>activity<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
 </span></code></pre></div>
 <h3 id="rwgps-athlete"><em>rwgps athlete</em></h3>
 <p><strong>Description</strong></p>
 <p>Query the RideWithGPS API for the authenticated athlete's profile and display their account information</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>rwgps<span class="w"> </span>athlete<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>rwgps<span class="w"> </span>athlete<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
 </span></code></pre></div>
 <h3 id="rwgps-route"><em>rwgps route</em></h3>
 <p><strong>Description</strong></p>
 <p>Query the RideWithGPS API for a specific route by its ID</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>rwgps<span class="w"> </span>route<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>rwgps<span class="w"> </span>route<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
 </span></code></pre></div>
 <h3 id="rwgps-routes"><em>rwgps routes</em></h3>
 <p><strong>Description</strong></p>
 <p>Query the RideWithGPS API for a list of planned routes for the authenticated athlete</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>rwgps<span class="w"> </span>routes<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>rwgps<span class="w"> </span>routes<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Flags</strong></p>
 <table>
@@ -2794,7 +2965,7 @@ available via the commandline (eg <a href="#strava-webhook-list"><code>strava we
 <p><strong>Description</strong></p>
 <p>Query the Strava API for a list of activities for the authenticated athlete, with optional date range filtering and expression-based attribute extraction</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>activities<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>activities<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Flags</strong></p>
 <table>
@@ -2847,18 +3018,18 @@ available via the commandline (eg <a href="#strava-webhook-list"><code>strava we
 </table>
 <p><strong>Example</strong></p>
 <p>List all <code>VirtualRides</code> in the last 20 activities and display their <code>ID</code>, <code>Name</code>, <code>StartDate</code>, and their <code>Distance</code> in miles</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>-c<span class="w"> </span>--timeout<span class="w"> </span>1m<span class="w"> </span>strava<span class="w"> </span>activities<span class="w"> </span>-N<span class="w"> </span><span class="m">20</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">".Type == 'VirtualRide'"</span><span class="w"> </span>-B<span class="w"> </span><span class="s2">".ID, .Name, .StartDateLocal, .Distance.Miles()"</span>
-</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="m">2021</span>-02-20T08:50:32-08:00<span class="w"> </span>INF<span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nv">all</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="nv">count</span><span class="o">=</span><span class="m">20</span><span class="w"> </span><span class="nv">n</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="nv">start</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="nv">total</span><span class="o">=</span><span class="m">20</span>
-</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="m">2021</span>-02-20T08:50:34-08:00<span class="w"> </span>INF<span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nv">all</span><span class="o">=</span><span class="m">20</span><span class="w"> </span><span class="nv">count</span><span class="o">=</span><span class="m">20</span><span class="w"> </span><span class="nv">n</span><span class="o">=</span><span class="m">20</span><span class="w"> </span><span class="nv">start</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">total</span><span class="o">=</span><span class="m">20</span>
-</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="o">[</span><span class="m">4807285657</span>,<span class="s2">"Yorkshire - Jon's Short Mix"</span>,<span class="s2">"2021-02-18T06:56:20Z"</span>,10.702124592380498<span class="o">]</span>
-</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a><span class="o">[</span><span class="m">4802094087</span>,<span class="s2">"London"</span>,<span class="s2">"2021-02-17T06:55:39Z"</span>,12.95105334844508<span class="o">]</span>
-</span><span id="__span-27-6"><a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a><span class="o">[</span><span class="m">4741552384</span>,<span class="s2">"2004"</span>,<span class="s2">"2021-02-05T18:15:27Z"</span>,17.51514902966675<span class="o">]</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>-c<span class="w"> </span>--timeout<span class="w"> </span>1m<span class="w"> </span>strava<span class="w"> </span>activities<span class="w"> </span>-N<span class="w"> </span><span class="m">20</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">".Type == 'VirtualRide'"</span><span class="w"> </span>-B<span class="w"> </span><span class="s2">".ID, .Name, .StartDateLocal, .Distance.Miles()"</span>
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="m">2021</span>-02-20T08:50:32-08:00<span class="w"> </span>INF<span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nv">all</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="nv">count</span><span class="o">=</span><span class="m">20</span><span class="w"> </span><span class="nv">n</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="nv">start</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="nv">total</span><span class="o">=</span><span class="m">20</span>
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="m">2021</span>-02-20T08:50:34-08:00<span class="w"> </span>INF<span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nv">all</span><span class="o">=</span><span class="m">20</span><span class="w"> </span><span class="nv">count</span><span class="o">=</span><span class="m">20</span><span class="w"> </span><span class="nv">n</span><span class="o">=</span><span class="m">20</span><span class="w"> </span><span class="nv">start</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">total</span><span class="o">=</span><span class="m">20</span>
+</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a><span class="o">[</span><span class="m">4807285657</span>,<span class="s2">"Yorkshire - Jon's Short Mix"</span>,<span class="s2">"2021-02-18T06:56:20Z"</span>,10.702124592380498<span class="o">]</span>
+</span><span id="__span-29-5"><a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a><span class="o">[</span><span class="m">4802094087</span>,<span class="s2">"London"</span>,<span class="s2">"2021-02-17T06:55:39Z"</span>,12.95105334844508<span class="o">]</span>
+</span><span id="__span-29-6"><a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a><span class="o">[</span><span class="m">4741552384</span>,<span class="s2">"2004"</span>,<span class="s2">"2021-02-05T18:15:27Z"</span>,17.51514902966675<span class="o">]</span>
 </span></code></pre></div>
 <h3 id="strava-activity"><em>strava activity</em></h3>
 <p><strong>Description</strong></p>
 <p>Query the Strava API for a specific activity by its ID, optionally including data streams</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>activity<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span><span class="w"> </span>ACTIVITY_ID<span class="w"> </span><span class="o">(</span>...<span class="o">)</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>-
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>activity<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span><span class="w"> </span>ACTIVITY_ID<span class="w"> </span><span class="o">(</span>...<span class="o">)</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>-
 </span></code></pre></div>
 <p><strong>Flags</strong></p>
 <table>
@@ -2893,102 +3064,102 @@ available via the commandline (eg <a href="#strava-webhook-list"><code>strava we
 </table>
 <p><strong>Example</strong></p>
 <p>To query a specific activity:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>activity<span class="w"> </span><span class="m">4802094087</span>
-</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="o">{</span>
-</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="w"> </span><span class="s2">"id"</span>:<span class="w"> </span><span class="m">4802094087</span>,
-</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a><span class="w"> </span><span class="s2">"resource_state"</span>:<span class="w"> </span><span class="m">3</span>,
-</span><span id="__span-29-5"><a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a><span class="w"> </span><span class="s2">"external_id"</span>:<span class="w"> </span><span class="s2">"zwift-activity-752165469668926976.fit"</span>,
-</span><span id="__span-29-6"><a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a><span class="w"> </span><span class="s2">"upload_id"</span>:<span class="w"> </span><span class="m">5123870639</span>,
-</span><span id="__span-29-7"><a id="__codelineno-29-7" name="__codelineno-29-7" href="#__codelineno-29-7"></a>...
-</span><span id="__span-29-8"><a id="__codelineno-29-8" name="__codelineno-29-8" href="#__codelineno-29-8"></a><span class="w"> </span><span class="s2">"gear"</span>:<span class="w"> </span><span class="o">{</span>
-</span><span id="__span-29-9"><a id="__codelineno-29-9" name="__codelineno-29-9" href="#__codelineno-29-9"></a><span class="w">  </span><span class="s2">"id"</span>:<span class="w"> </span><span class="s2">"b6713218"</span>,
-</span><span id="__span-29-10"><a id="__codelineno-29-10" name="__codelineno-29-10" href="#__codelineno-29-10"></a><span class="w">  </span><span class="s2">"primary"</span>:<span class="w"> </span>false,
-</span><span id="__span-29-11"><a id="__codelineno-29-11" name="__codelineno-29-11" href="#__codelineno-29-11"></a><span class="w">  </span><span class="s2">"name"</span>:<span class="w"> </span><span class="s2">"Smart Trainer"</span>,
-</span><span id="__span-29-12"><a id="__codelineno-29-12" name="__codelineno-29-12" href="#__codelineno-29-12"></a><span class="w">  </span><span class="s2">"resource_state"</span>:<span class="w"> </span><span class="m">2</span>,
-</span><span id="__span-29-13"><a id="__codelineno-29-13" name="__codelineno-29-13" href="#__codelineno-29-13"></a><span class="w">  </span><span class="s2">"distance"</span>:<span class="w"> </span><span class="m">711026</span>,
-</span><span id="__span-29-14"><a id="__codelineno-29-14" name="__codelineno-29-14" href="#__codelineno-29-14"></a><span class="w">  </span><span class="s2">"athlete_id"</span>:<span class="w"> </span><span class="m">0</span>
-</span><span id="__span-29-15"><a id="__codelineno-29-15" name="__codelineno-29-15" href="#__codelineno-29-15"></a><span class="w"> </span><span class="o">}</span>,
-</span><span id="__span-29-16"><a id="__codelineno-29-16" name="__codelineno-29-16" href="#__codelineno-29-16"></a><span class="w"> </span>...
-</span><span id="__span-29-17"><a id="__codelineno-29-17" name="__codelineno-29-17" href="#__codelineno-29-17"></a><span class="w"> </span><span class="s2">"device_name"</span>:<span class="w"> </span><span class="s2">"Zwift"</span>,
-</span><span id="__span-29-18"><a id="__codelineno-29-18" name="__codelineno-29-18" href="#__codelineno-29-18"></a><span class="w"> </span><span class="s2">"segment_leaderboard_opt_out"</span>:<span class="w"> </span>false,
-</span><span id="__span-29-19"><a id="__codelineno-29-19" name="__codelineno-29-19" href="#__codelineno-29-19"></a><span class="w"> </span><span class="s2">"leaderboard_opt_out"</span>:<span class="w"> </span>false,
-</span><span id="__span-29-20"><a id="__codelineno-29-20" name="__codelineno-29-20" href="#__codelineno-29-20"></a><span class="w"> </span><span class="s2">"perceived_exertion"</span>:<span class="w"> </span><span class="m">6</span>,
-</span><span id="__span-29-21"><a id="__codelineno-29-21" name="__codelineno-29-21" href="#__codelineno-29-21"></a><span class="w"> </span><span class="s2">"prefer_perceived_exertion"</span>:<span class="w"> </span><span class="nb">false</span>
-</span><span id="__span-29-22"><a id="__codelineno-29-22" name="__codelineno-29-22" href="#__codelineno-29-22"></a><span class="o">}</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>activity<span class="w"> </span><span class="m">4802094087</span>
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="o">{</span>
+</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="w"> </span><span class="s2">"id"</span>:<span class="w"> </span><span class="m">4802094087</span>,
+</span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a><span class="w"> </span><span class="s2">"resource_state"</span>:<span class="w"> </span><span class="m">3</span>,
+</span><span id="__span-31-5"><a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a><span class="w"> </span><span class="s2">"external_id"</span>:<span class="w"> </span><span class="s2">"zwift-activity-752165469668926976.fit"</span>,
+</span><span id="__span-31-6"><a id="__codelineno-31-6" name="__codelineno-31-6" href="#__codelineno-31-6"></a><span class="w"> </span><span class="s2">"upload_id"</span>:<span class="w"> </span><span class="m">5123870639</span>,
+</span><span id="__span-31-7"><a id="__codelineno-31-7" name="__codelineno-31-7" href="#__codelineno-31-7"></a>...
+</span><span id="__span-31-8"><a id="__codelineno-31-8" name="__codelineno-31-8" href="#__codelineno-31-8"></a><span class="w"> </span><span class="s2">"gear"</span>:<span class="w"> </span><span class="o">{</span>
+</span><span id="__span-31-9"><a id="__codelineno-31-9" name="__codelineno-31-9" href="#__codelineno-31-9"></a><span class="w">  </span><span class="s2">"id"</span>:<span class="w"> </span><span class="s2">"b6713218"</span>,
+</span><span id="__span-31-10"><a id="__codelineno-31-10" name="__codelineno-31-10" href="#__codelineno-31-10"></a><span class="w">  </span><span class="s2">"primary"</span>:<span class="w"> </span>false,
+</span><span id="__span-31-11"><a id="__codelineno-31-11" name="__codelineno-31-11" href="#__codelineno-31-11"></a><span class="w">  </span><span class="s2">"name"</span>:<span class="w"> </span><span class="s2">"Smart Trainer"</span>,
+</span><span id="__span-31-12"><a id="__codelineno-31-12" name="__codelineno-31-12" href="#__codelineno-31-12"></a><span class="w">  </span><span class="s2">"resource_state"</span>:<span class="w"> </span><span class="m">2</span>,
+</span><span id="__span-31-13"><a id="__codelineno-31-13" name="__codelineno-31-13" href="#__codelineno-31-13"></a><span class="w">  </span><span class="s2">"distance"</span>:<span class="w"> </span><span class="m">711026</span>,
+</span><span id="__span-31-14"><a id="__codelineno-31-14" name="__codelineno-31-14" href="#__codelineno-31-14"></a><span class="w">  </span><span class="s2">"athlete_id"</span>:<span class="w"> </span><span class="m">0</span>
+</span><span id="__span-31-15"><a id="__codelineno-31-15" name="__codelineno-31-15" href="#__codelineno-31-15"></a><span class="w"> </span><span class="o">}</span>,
+</span><span id="__span-31-16"><a id="__codelineno-31-16" name="__codelineno-31-16" href="#__codelineno-31-16"></a><span class="w"> </span>...
+</span><span id="__span-31-17"><a id="__codelineno-31-17" name="__codelineno-31-17" href="#__codelineno-31-17"></a><span class="w"> </span><span class="s2">"device_name"</span>:<span class="w"> </span><span class="s2">"Zwift"</span>,
+</span><span id="__span-31-18"><a id="__codelineno-31-18" name="__codelineno-31-18" href="#__codelineno-31-18"></a><span class="w"> </span><span class="s2">"segment_leaderboard_opt_out"</span>:<span class="w"> </span>false,
+</span><span id="__span-31-19"><a id="__codelineno-31-19" name="__codelineno-31-19" href="#__codelineno-31-19"></a><span class="w"> </span><span class="s2">"leaderboard_opt_out"</span>:<span class="w"> </span>false,
+</span><span id="__span-31-20"><a id="__codelineno-31-20" name="__codelineno-31-20" href="#__codelineno-31-20"></a><span class="w"> </span><span class="s2">"perceived_exertion"</span>:<span class="w"> </span><span class="m">6</span>,
+</span><span id="__span-31-21"><a id="__codelineno-31-21" name="__codelineno-31-21" href="#__codelineno-31-21"></a><span class="w"> </span><span class="s2">"prefer_perceived_exertion"</span>:<span class="w"> </span><span class="nb">false</span>
+</span><span id="__span-31-22"><a id="__codelineno-31-22" name="__codelineno-31-22" href="#__codelineno-31-22"></a><span class="o">}</span>
 </span></code></pre></div>
 <p>To include stream data use the <code>-s</code> flag:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>activity<span class="w"> </span>-s<span class="w"> </span>watts<span class="w"> </span><span class="m">4802094087</span>
-</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="o">{</span>
-</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="w"> </span><span class="s2">"id"</span>:<span class="w"> </span><span class="m">4802094087</span>,
-</span><span id="__span-30-4"><a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a><span class="w"> </span><span class="s2">"resource_state"</span>:<span class="w"> </span><span class="m">3</span>,
-</span><span id="__span-30-5"><a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a><span class="w"> </span><span class="s2">"external_id"</span>:<span class="w"> </span><span class="s2">"zwift-activity-752165469668926976.fit"</span>,
-</span><span id="__span-30-6"><a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a><span class="w"> </span><span class="s2">"upload_id"</span>:<span class="w"> </span><span class="m">5123870639</span>,
-</span><span id="__span-30-7"><a id="__codelineno-30-7" name="__codelineno-30-7" href="#__codelineno-30-7"></a><span class="w"> </span>...
-</span><span id="__span-30-8"><a id="__codelineno-30-8" name="__codelineno-30-8" href="#__codelineno-30-8"></a><span class="w"> </span><span class="s2">"name"</span>:<span class="w"> </span><span class="s2">"London"</span>,
-</span><span id="__span-30-9"><a id="__codelineno-30-9" name="__codelineno-30-9" href="#__codelineno-30-9"></a><span class="w"> </span><span class="s2">"distance"</span>:<span class="w"> </span><span class="m">20842</span>.7,
-</span><span id="__span-30-10"><a id="__codelineno-30-10" name="__codelineno-30-10" href="#__codelineno-30-10"></a><span class="w"> </span><span class="s2">"moving_time"</span>:<span class="w"> </span><span class="m">2463</span>,
-</span><span id="__span-30-11"><a id="__codelineno-30-11" name="__codelineno-30-11" href="#__codelineno-30-11"></a><span class="w"> </span><span class="s2">"elapsed_time"</span>:<span class="w"> </span><span class="m">2463</span>,
-</span><span id="__span-30-12"><a id="__codelineno-30-12" name="__codelineno-30-12" href="#__codelineno-30-12"></a><span class="w"> </span><span class="s2">"total_elevation_gain"</span>:<span class="w"> </span><span class="m">216</span>,
-</span><span id="__span-30-13"><a id="__codelineno-30-13" name="__codelineno-30-13" href="#__codelineno-30-13"></a><span class="w"> </span><span class="s2">"type"</span>:<span class="w"> </span><span class="s2">"VirtualRide"</span>,
-</span><span id="__span-30-14"><a id="__codelineno-30-14" name="__codelineno-30-14" href="#__codelineno-30-14"></a><span class="w"> </span><span class="s2">"start_date"</span>:<span class="w"> </span><span class="s2">"2021-02-17T14:55:39Z"</span>,
-</span><span id="__span-30-15"><a id="__codelineno-30-15" name="__codelineno-30-15" href="#__codelineno-30-15"></a><span class="w"> </span><span class="s2">"start_date_local"</span>:<span class="w"> </span><span class="s2">"2021-02-17T06:55:39Z"</span>,
-</span><span id="__span-30-16"><a id="__codelineno-30-16" name="__codelineno-30-16" href="#__codelineno-30-16"></a><span class="w"> </span>...
-</span><span id="__span-30-17"><a id="__codelineno-30-17" name="__codelineno-30-17" href="#__codelineno-30-17"></a><span class="w"> </span><span class="s2">"streams"</span>:<span class="w"> </span><span class="o">{</span>
-</span><span id="__span-30-18"><a id="__codelineno-30-18" name="__codelineno-30-18" href="#__codelineno-30-18"></a><span class="w">  </span><span class="s2">"activity_id"</span>:<span class="w"> </span><span class="m">4802094087</span>,
-</span><span id="__span-30-19"><a id="__codelineno-30-19" name="__codelineno-30-19" href="#__codelineno-30-19"></a><span class="w">  </span><span class="s2">"distance"</span>:<span class="w"> </span><span class="o">{</span>
-</span><span id="__span-30-20"><a id="__codelineno-30-20" name="__codelineno-30-20" href="#__codelineno-30-20"></a><span class="w">   </span><span class="s2">"original_size"</span>:<span class="w"> </span><span class="m">2464</span>,
-</span><span id="__span-30-21"><a id="__codelineno-30-21" name="__codelineno-30-21" href="#__codelineno-30-21"></a><span class="w">   </span><span class="s2">"resolution"</span>:<span class="w"> </span><span class="s2">"high"</span>,
-</span><span id="__span-30-22"><a id="__codelineno-30-22" name="__codelineno-30-22" href="#__codelineno-30-22"></a><span class="w">   </span><span class="s2">"series_type"</span>:<span class="w"> </span><span class="s2">"distance"</span>,
-</span><span id="__span-30-23"><a id="__codelineno-30-23" name="__codelineno-30-23" href="#__codelineno-30-23"></a><span class="w">   </span><span class="s2">"data"</span>:<span class="w"> </span><span class="o">[</span>
-</span><span id="__span-30-24"><a id="__codelineno-30-24" name="__codelineno-30-24" href="#__codelineno-30-24"></a><span class="w">    </span><span class="m">2</span>.5,
-</span><span id="__span-30-25"><a id="__codelineno-30-25" name="__codelineno-30-25" href="#__codelineno-30-25"></a><span class="w">    </span><span class="m">4</span>.3,
-</span><span id="__span-30-26"><a id="__codelineno-30-26" name="__codelineno-30-26" href="#__codelineno-30-26"></a><span class="w">    </span><span class="m">6</span>.6,
-</span><span id="__span-30-27"><a id="__codelineno-30-27" name="__codelineno-30-27" href="#__codelineno-30-27"></a><span class="w">    </span><span class="m">9</span>.2,
-</span><span id="__span-30-28"><a id="__codelineno-30-28" name="__codelineno-30-28" href="#__codelineno-30-28"></a><span class="w">    </span>...
-</span><span id="__span-30-29"><a id="__codelineno-30-29" name="__codelineno-30-29" href="#__codelineno-30-29"></a><span class="w">    </span><span class="m">20829</span>.9,
-</span><span id="__span-30-30"><a id="__codelineno-30-30" name="__codelineno-30-30" href="#__codelineno-30-30"></a><span class="w">    </span><span class="m">20835</span>.3,
-</span><span id="__span-30-31"><a id="__codelineno-30-31" name="__codelineno-30-31" href="#__codelineno-30-31"></a><span class="w">    </span><span class="m">20840</span>.2,
-</span><span id="__span-30-32"><a id="__codelineno-30-32" name="__codelineno-30-32" href="#__codelineno-30-32"></a><span class="w">    </span><span class="m">20845</span>.2
-</span><span id="__span-30-33"><a id="__codelineno-30-33" name="__codelineno-30-33" href="#__codelineno-30-33"></a><span class="w">   </span><span class="o">]</span>
-</span><span id="__span-30-34"><a id="__codelineno-30-34" name="__codelineno-30-34" href="#__codelineno-30-34"></a><span class="w">  </span><span class="o">}</span>,
-</span><span id="__span-30-35"><a id="__codelineno-30-35" name="__codelineno-30-35" href="#__codelineno-30-35"></a><span class="w">  </span><span class="s2">"watts"</span>:<span class="w"> </span><span class="o">{</span>
-</span><span id="__span-30-36"><a id="__codelineno-30-36" name="__codelineno-30-36" href="#__codelineno-30-36"></a><span class="w">   </span><span class="s2">"original_size"</span>:<span class="w"> </span><span class="m">2464</span>,
-</span><span id="__span-30-37"><a id="__codelineno-30-37" name="__codelineno-30-37" href="#__codelineno-30-37"></a><span class="w">   </span><span class="s2">"resolution"</span>:<span class="w"> </span><span class="s2">"high"</span>,
-</span><span id="__span-30-38"><a id="__codelineno-30-38" name="__codelineno-30-38" href="#__codelineno-30-38"></a><span class="w">   </span><span class="s2">"series_type"</span>:<span class="w"> </span><span class="s2">"distance"</span>,
-</span><span id="__span-30-39"><a id="__codelineno-30-39" name="__codelineno-30-39" href="#__codelineno-30-39"></a><span class="w">   </span><span class="s2">"data"</span>:<span class="w"> </span><span class="o">[</span>
-</span><span id="__span-30-40"><a id="__codelineno-30-40" name="__codelineno-30-40" href="#__codelineno-30-40"></a><span class="w">    </span><span class="m">89</span>,
-</span><span id="__span-30-41"><a id="__codelineno-30-41" name="__codelineno-30-41" href="#__codelineno-30-41"></a><span class="w">    </span><span class="m">105</span>,
-</span><span id="__span-30-42"><a id="__codelineno-30-42" name="__codelineno-30-42" href="#__codelineno-30-42"></a><span class="w">    </span><span class="m">105</span>,
-</span><span id="__span-30-43"><a id="__codelineno-30-43" name="__codelineno-30-43" href="#__codelineno-30-43"></a><span class="w">    </span><span class="m">105</span>,
-</span><span id="__span-30-44"><a id="__codelineno-30-44" name="__codelineno-30-44" href="#__codelineno-30-44"></a><span class="w">    </span>...
-</span><span id="__span-30-45"><a id="__codelineno-30-45" name="__codelineno-30-45" href="#__codelineno-30-45"></a><span class="w">    </span><span class="m">367</span>,
-</span><span id="__span-30-46"><a id="__codelineno-30-46" name="__codelineno-30-46" href="#__codelineno-30-46"></a><span class="w">    </span><span class="m">368</span>,
-</span><span id="__span-30-47"><a id="__codelineno-30-47" name="__codelineno-30-47" href="#__codelineno-30-47"></a><span class="w">    </span><span class="m">376</span>,
-</span><span id="__span-30-48"><a id="__codelineno-30-48" name="__codelineno-30-48" href="#__codelineno-30-48"></a><span class="w">    </span><span class="m">408</span>,
-</span><span id="__span-30-49"><a id="__codelineno-30-49" name="__codelineno-30-49" href="#__codelineno-30-49"></a><span class="w">    </span><span class="m">406</span>,
-</span><span id="__span-30-50"><a id="__codelineno-30-50" name="__codelineno-30-50" href="#__codelineno-30-50"></a><span class="w">    </span><span class="m">396</span>,
-</span><span id="__span-30-51"><a id="__codelineno-30-51" name="__codelineno-30-51" href="#__codelineno-30-51"></a><span class="w">    </span><span class="m">396</span>,
-</span><span id="__span-30-52"><a id="__codelineno-30-52" name="__codelineno-30-52" href="#__codelineno-30-52"></a><span class="w">    </span><span class="m">408</span>,
-</span><span id="__span-30-53"><a id="__codelineno-30-53" name="__codelineno-30-53" href="#__codelineno-30-53"></a><span class="w">    </span><span class="m">412</span>,
-</span><span id="__span-30-54"><a id="__codelineno-30-54" name="__codelineno-30-54" href="#__codelineno-30-54"></a><span class="w">    </span><span class="m">361</span>,
-</span><span id="__span-30-55"><a id="__codelineno-30-55" name="__codelineno-30-55" href="#__codelineno-30-55"></a><span class="w">    </span><span class="m">400</span>,
-</span><span id="__span-30-56"><a id="__codelineno-30-56" name="__codelineno-30-56" href="#__codelineno-30-56"></a><span class="w">    </span>...
-</span><span id="__span-30-57"><a id="__codelineno-30-57" name="__codelineno-30-57" href="#__codelineno-30-57"></a><span class="w">   </span><span class="o">]</span>
-</span><span id="__span-30-58"><a id="__codelineno-30-58" name="__codelineno-30-58" href="#__codelineno-30-58"></a><span class="w">  </span><span class="o">}</span>
-</span><span id="__span-30-59"><a id="__codelineno-30-59" name="__codelineno-30-59" href="#__codelineno-30-59"></a><span class="w"> </span><span class="o">}</span>
-</span><span id="__span-30-60"><a id="__codelineno-30-60" name="__codelineno-30-60" href="#__codelineno-30-60"></a><span class="o">}</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>activity<span class="w"> </span>-s<span class="w"> </span>watts<span class="w"> </span><span class="m">4802094087</span>
+</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="o">{</span>
+</span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="w"> </span><span class="s2">"id"</span>:<span class="w"> </span><span class="m">4802094087</span>,
+</span><span id="__span-32-4"><a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a><span class="w"> </span><span class="s2">"resource_state"</span>:<span class="w"> </span><span class="m">3</span>,
+</span><span id="__span-32-5"><a id="__codelineno-32-5" name="__codelineno-32-5" href="#__codelineno-32-5"></a><span class="w"> </span><span class="s2">"external_id"</span>:<span class="w"> </span><span class="s2">"zwift-activity-752165469668926976.fit"</span>,
+</span><span id="__span-32-6"><a id="__codelineno-32-6" name="__codelineno-32-6" href="#__codelineno-32-6"></a><span class="w"> </span><span class="s2">"upload_id"</span>:<span class="w"> </span><span class="m">5123870639</span>,
+</span><span id="__span-32-7"><a id="__codelineno-32-7" name="__codelineno-32-7" href="#__codelineno-32-7"></a><span class="w"> </span>...
+</span><span id="__span-32-8"><a id="__codelineno-32-8" name="__codelineno-32-8" href="#__codelineno-32-8"></a><span class="w"> </span><span class="s2">"name"</span>:<span class="w"> </span><span class="s2">"London"</span>,
+</span><span id="__span-32-9"><a id="__codelineno-32-9" name="__codelineno-32-9" href="#__codelineno-32-9"></a><span class="w"> </span><span class="s2">"distance"</span>:<span class="w"> </span><span class="m">20842</span>.7,
+</span><span id="__span-32-10"><a id="__codelineno-32-10" name="__codelineno-32-10" href="#__codelineno-32-10"></a><span class="w"> </span><span class="s2">"moving_time"</span>:<span class="w"> </span><span class="m">2463</span>,
+</span><span id="__span-32-11"><a id="__codelineno-32-11" name="__codelineno-32-11" href="#__codelineno-32-11"></a><span class="w"> </span><span class="s2">"elapsed_time"</span>:<span class="w"> </span><span class="m">2463</span>,
+</span><span id="__span-32-12"><a id="__codelineno-32-12" name="__codelineno-32-12" href="#__codelineno-32-12"></a><span class="w"> </span><span class="s2">"total_elevation_gain"</span>:<span class="w"> </span><span class="m">216</span>,
+</span><span id="__span-32-13"><a id="__codelineno-32-13" name="__codelineno-32-13" href="#__codelineno-32-13"></a><span class="w"> </span><span class="s2">"type"</span>:<span class="w"> </span><span class="s2">"VirtualRide"</span>,
+</span><span id="__span-32-14"><a id="__codelineno-32-14" name="__codelineno-32-14" href="#__codelineno-32-14"></a><span class="w"> </span><span class="s2">"start_date"</span>:<span class="w"> </span><span class="s2">"2021-02-17T14:55:39Z"</span>,
+</span><span id="__span-32-15"><a id="__codelineno-32-15" name="__codelineno-32-15" href="#__codelineno-32-15"></a><span class="w"> </span><span class="s2">"start_date_local"</span>:<span class="w"> </span><span class="s2">"2021-02-17T06:55:39Z"</span>,
+</span><span id="__span-32-16"><a id="__codelineno-32-16" name="__codelineno-32-16" href="#__codelineno-32-16"></a><span class="w"> </span>...
+</span><span id="__span-32-17"><a id="__codelineno-32-17" name="__codelineno-32-17" href="#__codelineno-32-17"></a><span class="w"> </span><span class="s2">"streams"</span>:<span class="w"> </span><span class="o">{</span>
+</span><span id="__span-32-18"><a id="__codelineno-32-18" name="__codelineno-32-18" href="#__codelineno-32-18"></a><span class="w">  </span><span class="s2">"activity_id"</span>:<span class="w"> </span><span class="m">4802094087</span>,
+</span><span id="__span-32-19"><a id="__codelineno-32-19" name="__codelineno-32-19" href="#__codelineno-32-19"></a><span class="w">  </span><span class="s2">"distance"</span>:<span class="w"> </span><span class="o">{</span>
+</span><span id="__span-32-20"><a id="__codelineno-32-20" name="__codelineno-32-20" href="#__codelineno-32-20"></a><span class="w">   </span><span class="s2">"original_size"</span>:<span class="w"> </span><span class="m">2464</span>,
+</span><span id="__span-32-21"><a id="__codelineno-32-21" name="__codelineno-32-21" href="#__codelineno-32-21"></a><span class="w">   </span><span class="s2">"resolution"</span>:<span class="w"> </span><span class="s2">"high"</span>,
+</span><span id="__span-32-22"><a id="__codelineno-32-22" name="__codelineno-32-22" href="#__codelineno-32-22"></a><span class="w">   </span><span class="s2">"series_type"</span>:<span class="w"> </span><span class="s2">"distance"</span>,
+</span><span id="__span-32-23"><a id="__codelineno-32-23" name="__codelineno-32-23" href="#__codelineno-32-23"></a><span class="w">   </span><span class="s2">"data"</span>:<span class="w"> </span><span class="o">[</span>
+</span><span id="__span-32-24"><a id="__codelineno-32-24" name="__codelineno-32-24" href="#__codelineno-32-24"></a><span class="w">    </span><span class="m">2</span>.5,
+</span><span id="__span-32-25"><a id="__codelineno-32-25" name="__codelineno-32-25" href="#__codelineno-32-25"></a><span class="w">    </span><span class="m">4</span>.3,
+</span><span id="__span-32-26"><a id="__codelineno-32-26" name="__codelineno-32-26" href="#__codelineno-32-26"></a><span class="w">    </span><span class="m">6</span>.6,
+</span><span id="__span-32-27"><a id="__codelineno-32-27" name="__codelineno-32-27" href="#__codelineno-32-27"></a><span class="w">    </span><span class="m">9</span>.2,
+</span><span id="__span-32-28"><a id="__codelineno-32-28" name="__codelineno-32-28" href="#__codelineno-32-28"></a><span class="w">    </span>...
+</span><span id="__span-32-29"><a id="__codelineno-32-29" name="__codelineno-32-29" href="#__codelineno-32-29"></a><span class="w">    </span><span class="m">20829</span>.9,
+</span><span id="__span-32-30"><a id="__codelineno-32-30" name="__codelineno-32-30" href="#__codelineno-32-30"></a><span class="w">    </span><span class="m">20835</span>.3,
+</span><span id="__span-32-31"><a id="__codelineno-32-31" name="__codelineno-32-31" href="#__codelineno-32-31"></a><span class="w">    </span><span class="m">20840</span>.2,
+</span><span id="__span-32-32"><a id="__codelineno-32-32" name="__codelineno-32-32" href="#__codelineno-32-32"></a><span class="w">    </span><span class="m">20845</span>.2
+</span><span id="__span-32-33"><a id="__codelineno-32-33" name="__codelineno-32-33" href="#__codelineno-32-33"></a><span class="w">   </span><span class="o">]</span>
+</span><span id="__span-32-34"><a id="__codelineno-32-34" name="__codelineno-32-34" href="#__codelineno-32-34"></a><span class="w">  </span><span class="o">}</span>,
+</span><span id="__span-32-35"><a id="__codelineno-32-35" name="__codelineno-32-35" href="#__codelineno-32-35"></a><span class="w">  </span><span class="s2">"watts"</span>:<span class="w"> </span><span class="o">{</span>
+</span><span id="__span-32-36"><a id="__codelineno-32-36" name="__codelineno-32-36" href="#__codelineno-32-36"></a><span class="w">   </span><span class="s2">"original_size"</span>:<span class="w"> </span><span class="m">2464</span>,
+</span><span id="__span-32-37"><a id="__codelineno-32-37" name="__codelineno-32-37" href="#__codelineno-32-37"></a><span class="w">   </span><span class="s2">"resolution"</span>:<span class="w"> </span><span class="s2">"high"</span>,
+</span><span id="__span-32-38"><a id="__codelineno-32-38" name="__codelineno-32-38" href="#__codelineno-32-38"></a><span class="w">   </span><span class="s2">"series_type"</span>:<span class="w"> </span><span class="s2">"distance"</span>,
+</span><span id="__span-32-39"><a id="__codelineno-32-39" name="__codelineno-32-39" href="#__codelineno-32-39"></a><span class="w">   </span><span class="s2">"data"</span>:<span class="w"> </span><span class="o">[</span>
+</span><span id="__span-32-40"><a id="__codelineno-32-40" name="__codelineno-32-40" href="#__codelineno-32-40"></a><span class="w">    </span><span class="m">89</span>,
+</span><span id="__span-32-41"><a id="__codelineno-32-41" name="__codelineno-32-41" href="#__codelineno-32-41"></a><span class="w">    </span><span class="m">105</span>,
+</span><span id="__span-32-42"><a id="__codelineno-32-42" name="__codelineno-32-42" href="#__codelineno-32-42"></a><span class="w">    </span><span class="m">105</span>,
+</span><span id="__span-32-43"><a id="__codelineno-32-43" name="__codelineno-32-43" href="#__codelineno-32-43"></a><span class="w">    </span><span class="m">105</span>,
+</span><span id="__span-32-44"><a id="__codelineno-32-44" name="__codelineno-32-44" href="#__codelineno-32-44"></a><span class="w">    </span>...
+</span><span id="__span-32-45"><a id="__codelineno-32-45" name="__codelineno-32-45" href="#__codelineno-32-45"></a><span class="w">    </span><span class="m">367</span>,
+</span><span id="__span-32-46"><a id="__codelineno-32-46" name="__codelineno-32-46" href="#__codelineno-32-46"></a><span class="w">    </span><span class="m">368</span>,
+</span><span id="__span-32-47"><a id="__codelineno-32-47" name="__codelineno-32-47" href="#__codelineno-32-47"></a><span class="w">    </span><span class="m">376</span>,
+</span><span id="__span-32-48"><a id="__codelineno-32-48" name="__codelineno-32-48" href="#__codelineno-32-48"></a><span class="w">    </span><span class="m">408</span>,
+</span><span id="__span-32-49"><a id="__codelineno-32-49" name="__codelineno-32-49" href="#__codelineno-32-49"></a><span class="w">    </span><span class="m">406</span>,
+</span><span id="__span-32-50"><a id="__codelineno-32-50" name="__codelineno-32-50" href="#__codelineno-32-50"></a><span class="w">    </span><span class="m">396</span>,
+</span><span id="__span-32-51"><a id="__codelineno-32-51" name="__codelineno-32-51" href="#__codelineno-32-51"></a><span class="w">    </span><span class="m">396</span>,
+</span><span id="__span-32-52"><a id="__codelineno-32-52" name="__codelineno-32-52" href="#__codelineno-32-52"></a><span class="w">    </span><span class="m">408</span>,
+</span><span id="__span-32-53"><a id="__codelineno-32-53" name="__codelineno-32-53" href="#__codelineno-32-53"></a><span class="w">    </span><span class="m">412</span>,
+</span><span id="__span-32-54"><a id="__codelineno-32-54" name="__codelineno-32-54" href="#__codelineno-32-54"></a><span class="w">    </span><span class="m">361</span>,
+</span><span id="__span-32-55"><a id="__codelineno-32-55" name="__codelineno-32-55" href="#__codelineno-32-55"></a><span class="w">    </span><span class="m">400</span>,
+</span><span id="__span-32-56"><a id="__codelineno-32-56" name="__codelineno-32-56" href="#__codelineno-32-56"></a><span class="w">    </span>...
+</span><span id="__span-32-57"><a id="__codelineno-32-57" name="__codelineno-32-57" href="#__codelineno-32-57"></a><span class="w">   </span><span class="o">]</span>
+</span><span id="__span-32-58"><a id="__codelineno-32-58" name="__codelineno-32-58" href="#__codelineno-32-58"></a><span class="w">  </span><span class="o">}</span>
+</span><span id="__span-32-59"><a id="__codelineno-32-59" name="__codelineno-32-59" href="#__codelineno-32-59"></a><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-32-60"><a id="__codelineno-32-60" name="__codelineno-32-60" href="#__codelineno-32-60"></a><span class="o">}</span>
 </span></code></pre></div>
 <h3 id="strava-athlete"><em>strava athlete</em></h3>
 <p><strong>Description</strong></p>
 <p>Query the Strava API for the authenticated athlete's profile and display their account information</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>athlete<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>athlete<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
 </span></code></pre></div>
 <h3 id="strava-create"><em>strava create</em></h3>
 <p><strong>Description</strong></p>
 <p>Create a manual activity (no GPS or streams; upload a FIT/GPX for those via cp upload). Private notes are set afterwards with update.</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>create<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>create<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Flags</strong></p>
 <table>
@@ -3121,7 +3292,7 @@ available via the commandline (eg <a href="#strava-webhook-list"><code>strava we
 <p><strong>Description</strong></p>
 <p>Start a local OAuth server to acquire access and refresh tokens for the specified provider</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>oauth<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>oauth<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Flags</strong></p>
 <table>
@@ -3152,7 +3323,7 @@ available via the commandline (eg <a href="#strava-webhook-list"><code>strava we
 <p><strong>Description</strong></p>
 <p>Query the Strava API for the photos associated with a specific activity</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>photos<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span><span class="w"> </span>ACTIVITY_ID<span class="w"> </span><span class="o">(</span>...<span class="o">)</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>-
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>photos<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span><span class="w"> </span>ACTIVITY_ID<span class="w"> </span><span class="o">(</span>...<span class="o">)</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>-
 </span></code></pre></div>
 <p><strong>Flags</strong></p>
 <table>
@@ -3189,19 +3360,19 @@ available via the commandline (eg <a href="#strava-webhook-list"><code>strava we
 <p><strong>Description</strong></p>
 <p>Make one request (the authenticated athlete) and report the rate limits and usage Strava returns in its response headers, for the 15-minute and daily windows</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>ratelimits<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>ratelimits<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
 </span></code></pre></div>
 <h3 id="strava-refresh"><em>strava refresh</em></h3>
 <p><strong>Description</strong></p>
 <p>Exchange the existing refresh token for a new access and refresh token pair</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>refresh<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>refresh<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
 </span></code></pre></div>
 <h3 id="strava-route"><em>strava route</em></h3>
 <p><strong>Description</strong></p>
 <p>Query the Strava API for a specific route by its ID</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>route<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span><span class="w"> </span>ROUTE_ID<span class="w"> </span><span class="o">(</span>...<span class="o">)</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>-
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>route<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span><span class="w"> </span>ROUTE_ID<span class="w"> </span><span class="o">(</span>...<span class="o">)</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>-
 </span></code></pre></div>
 <p><strong>Flags</strong></p>
 <table>
@@ -3232,7 +3403,7 @@ available via the commandline (eg <a href="#strava-webhook-list"><code>strava we
 <p><strong>Description</strong></p>
 <p>Query the Strava API for a list of planned routes for the authenticated athlete</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>routes<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>routes<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Flags</strong></p>
 <table>
@@ -3263,7 +3434,7 @@ available via the commandline (eg <a href="#strava-webhook-list"><code>strava we
 <p><strong>Description</strong></p>
 <p>Query the Strava API for the data streams of a specific activity, such as GPS coordinates, altitude, and time</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>streams<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span><span class="w"> </span>ACTIVITY_ID<span class="w"> </span><span class="o">(</span>...<span class="o">)</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>-
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>streams<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span><span class="w"> </span>ACTIVITY_ID<span class="w"> </span><span class="o">(</span>...<span class="o">)</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>-
 </span></code></pre></div>
 <p><strong>Flags</strong></p>
 <table>
@@ -3300,44 +3471,44 @@ available via the commandline (eg <a href="#strava-webhook-list"><code>strava we
 <p><strong>Description</strong></p>
 <p>Query the Strava API for the set of available data streams that can be requested for an activity</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>streamsets<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>streamsets<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Example</strong></p>
 <p>Query the available streams for query with <code>activity</code>.</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>streamsets
-</span><span id="__span-41-2"><a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a><span class="o">{</span>
-</span><span id="__span-41-3"><a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a><span class="w"> </span><span class="s2">"altitude"</span>:<span class="w"> </span><span class="s2">"The sequence of altitude values for this stream, in meters [float]"</span>,
-</span><span id="__span-41-4"><a id="__codelineno-41-4" name="__codelineno-41-4" href="#__codelineno-41-4"></a><span class="w"> </span><span class="s2">"cadence"</span>:<span class="w"> </span><span class="s2">"The sequence of cadence values for this stream, in rotations per minute [integer]"</span>,
-</span><span id="__span-41-5"><a id="__codelineno-41-5" name="__codelineno-41-5" href="#__codelineno-41-5"></a><span class="w"> </span><span class="s2">"distance"</span>:<span class="w"> </span><span class="s2">"The sequence of distance values for this stream, in meters [float]"</span>,
-</span><span id="__span-41-6"><a id="__codelineno-41-6" name="__codelineno-41-6" href="#__codelineno-41-6"></a><span class="w"> </span><span class="s2">"grade_smooth"</span>:<span class="w"> </span><span class="s2">"The sequence of grade values for this stream, as percents of a grade [float]"</span>,
-</span><span id="__span-41-7"><a id="__codelineno-41-7" name="__codelineno-41-7" href="#__codelineno-41-7"></a><span class="w"> </span><span class="s2">"heartrate"</span>:<span class="w"> </span><span class="s2">"The sequence of heart rate values for this stream, in beats per minute [integer]"</span>,
-</span><span id="__span-41-8"><a id="__codelineno-41-8" name="__codelineno-41-8" href="#__codelineno-41-8"></a><span class="w"> </span><span class="s2">"latlng"</span>:<span class="w"> </span><span class="s2">"The sequence of lat/long values for this stream [float, float]"</span>,
-</span><span id="__span-41-9"><a id="__codelineno-41-9" name="__codelineno-41-9" href="#__codelineno-41-9"></a><span class="w"> </span><span class="s2">"moving"</span>:<span class="w"> </span><span class="s2">"The sequence of moving values for this stream, as boolean values [boolean]"</span>,
-</span><span id="__span-41-10"><a id="__codelineno-41-10" name="__codelineno-41-10" href="#__codelineno-41-10"></a><span class="w"> </span><span class="s2">"temp"</span>:<span class="w"> </span><span class="s2">"The sequence of temperature values for this stream, in celsius degrees [float]"</span>,
-</span><span id="__span-41-11"><a id="__codelineno-41-11" name="__codelineno-41-11" href="#__codelineno-41-11"></a><span class="w"> </span><span class="s2">"time"</span>:<span class="w"> </span><span class="s2">"The sequence of time values for this stream, in seconds [integer]"</span>,
-</span><span id="__span-41-12"><a id="__codelineno-41-12" name="__codelineno-41-12" href="#__codelineno-41-12"></a><span class="w"> </span><span class="s2">"velocity_smooth"</span>:<span class="w"> </span><span class="s2">"The sequence of velocity values for this stream, in meters per second [float]"</span>,
-</span><span id="__span-41-13"><a id="__codelineno-41-13" name="__codelineno-41-13" href="#__codelineno-41-13"></a><span class="w"> </span><span class="s2">"watts"</span>:<span class="w"> </span><span class="s2">"The sequence of power values for this stream, in watts [integer]"</span>
-</span><span id="__span-41-14"><a id="__codelineno-41-14" name="__codelineno-41-14" href="#__codelineno-41-14"></a><span class="o">}</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>streamsets
+</span><span id="__span-43-2"><a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a><span class="o">{</span>
+</span><span id="__span-43-3"><a id="__codelineno-43-3" name="__codelineno-43-3" href="#__codelineno-43-3"></a><span class="w"> </span><span class="s2">"altitude"</span>:<span class="w"> </span><span class="s2">"The sequence of altitude values for this stream, in meters [float]"</span>,
+</span><span id="__span-43-4"><a id="__codelineno-43-4" name="__codelineno-43-4" href="#__codelineno-43-4"></a><span class="w"> </span><span class="s2">"cadence"</span>:<span class="w"> </span><span class="s2">"The sequence of cadence values for this stream, in rotations per minute [integer]"</span>,
+</span><span id="__span-43-5"><a id="__codelineno-43-5" name="__codelineno-43-5" href="#__codelineno-43-5"></a><span class="w"> </span><span class="s2">"distance"</span>:<span class="w"> </span><span class="s2">"The sequence of distance values for this stream, in meters [float]"</span>,
+</span><span id="__span-43-6"><a id="__codelineno-43-6" name="__codelineno-43-6" href="#__codelineno-43-6"></a><span class="w"> </span><span class="s2">"grade_smooth"</span>:<span class="w"> </span><span class="s2">"The sequence of grade values for this stream, as percents of a grade [float]"</span>,
+</span><span id="__span-43-7"><a id="__codelineno-43-7" name="__codelineno-43-7" href="#__codelineno-43-7"></a><span class="w"> </span><span class="s2">"heartrate"</span>:<span class="w"> </span><span class="s2">"The sequence of heart rate values for this stream, in beats per minute [integer]"</span>,
+</span><span id="__span-43-8"><a id="__codelineno-43-8" name="__codelineno-43-8" href="#__codelineno-43-8"></a><span class="w"> </span><span class="s2">"latlng"</span>:<span class="w"> </span><span class="s2">"The sequence of lat/long values for this stream [float, float]"</span>,
+</span><span id="__span-43-9"><a id="__codelineno-43-9" name="__codelineno-43-9" href="#__codelineno-43-9"></a><span class="w"> </span><span class="s2">"moving"</span>:<span class="w"> </span><span class="s2">"The sequence of moving values for this stream, as boolean values [boolean]"</span>,
+</span><span id="__span-43-10"><a id="__codelineno-43-10" name="__codelineno-43-10" href="#__codelineno-43-10"></a><span class="w"> </span><span class="s2">"temp"</span>:<span class="w"> </span><span class="s2">"The sequence of temperature values for this stream, in celsius degrees [float]"</span>,
+</span><span id="__span-43-11"><a id="__codelineno-43-11" name="__codelineno-43-11" href="#__codelineno-43-11"></a><span class="w"> </span><span class="s2">"time"</span>:<span class="w"> </span><span class="s2">"The sequence of time values for this stream, in seconds [integer]"</span>,
+</span><span id="__span-43-12"><a id="__codelineno-43-12" name="__codelineno-43-12" href="#__codelineno-43-12"></a><span class="w"> </span><span class="s2">"velocity_smooth"</span>:<span class="w"> </span><span class="s2">"The sequence of velocity values for this stream, in meters per second [float]"</span>,
+</span><span id="__span-43-13"><a id="__codelineno-43-13" name="__codelineno-43-13" href="#__codelineno-43-13"></a><span class="w"> </span><span class="s2">"watts"</span>:<span class="w"> </span><span class="s2">"The sequence of power values for this stream, in watts [integer]"</span>
+</span><span id="__span-43-14"><a id="__codelineno-43-14" name="__codelineno-43-14" href="#__codelineno-43-14"></a><span class="o">}</span>
 </span></code></pre></div>
 <p>To get just the stream names:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>streamsets<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s2">"keys | .[]"</span>
-</span><span id="__span-42-2"><a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a>altitude
-</span><span id="__span-42-3"><a id="__codelineno-42-3" name="__codelineno-42-3" href="#__codelineno-42-3"></a>cadence
-</span><span id="__span-42-4"><a id="__codelineno-42-4" name="__codelineno-42-4" href="#__codelineno-42-4"></a>distance
-</span><span id="__span-42-5"><a id="__codelineno-42-5" name="__codelineno-42-5" href="#__codelineno-42-5"></a>grade_smooth
-</span><span id="__span-42-6"><a id="__codelineno-42-6" name="__codelineno-42-6" href="#__codelineno-42-6"></a>heartrate
-</span><span id="__span-42-7"><a id="__codelineno-42-7" name="__codelineno-42-7" href="#__codelineno-42-7"></a>latlng
-</span><span id="__span-42-8"><a id="__codelineno-42-8" name="__codelineno-42-8" href="#__codelineno-42-8"></a>moving
-</span><span id="__span-42-9"><a id="__codelineno-42-9" name="__codelineno-42-9" href="#__codelineno-42-9"></a>temp
-</span><span id="__span-42-10"><a id="__codelineno-42-10" name="__codelineno-42-10" href="#__codelineno-42-10"></a><span class="nb">time</span>
-</span><span id="__span-42-11"><a id="__codelineno-42-11" name="__codelineno-42-11" href="#__codelineno-42-11"></a>velocity_smooth
-</span><span id="__span-42-12"><a id="__codelineno-42-12" name="__codelineno-42-12" href="#__codelineno-42-12"></a>watts
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>streamsets<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s2">"keys | .[]"</span>
+</span><span id="__span-44-2"><a id="__codelineno-44-2" name="__codelineno-44-2" href="#__codelineno-44-2"></a>altitude
+</span><span id="__span-44-3"><a id="__codelineno-44-3" name="__codelineno-44-3" href="#__codelineno-44-3"></a>cadence
+</span><span id="__span-44-4"><a id="__codelineno-44-4" name="__codelineno-44-4" href="#__codelineno-44-4"></a>distance
+</span><span id="__span-44-5"><a id="__codelineno-44-5" name="__codelineno-44-5" href="#__codelineno-44-5"></a>grade_smooth
+</span><span id="__span-44-6"><a id="__codelineno-44-6" name="__codelineno-44-6" href="#__codelineno-44-6"></a>heartrate
+</span><span id="__span-44-7"><a id="__codelineno-44-7" name="__codelineno-44-7" href="#__codelineno-44-7"></a>latlng
+</span><span id="__span-44-8"><a id="__codelineno-44-8" name="__codelineno-44-8" href="#__codelineno-44-8"></a>moving
+</span><span id="__span-44-9"><a id="__codelineno-44-9" name="__codelineno-44-9" href="#__codelineno-44-9"></a>temp
+</span><span id="__span-44-10"><a id="__codelineno-44-10" name="__codelineno-44-10" href="#__codelineno-44-10"></a><span class="nb">time</span>
+</span><span id="__span-44-11"><a id="__codelineno-44-11" name="__codelineno-44-11" href="#__codelineno-44-11"></a>velocity_smooth
+</span><span id="__span-44-12"><a id="__codelineno-44-12" name="__codelineno-44-12" href="#__codelineno-44-12"></a>watts
 </span></code></pre></div>
 <h3 id="strava-update"><em>strava update</em></h3>
 <p><strong>Description</strong></p>
 <p>Update attributes of a specific Strava activity such as name, sport type, gear, description, commute status, trainer status, and visibility</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>update<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span><span class="w"> </span>ACTIVITY_ID<span class="w"> </span><span class="o">(</span>...<span class="o">)</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>-
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>update<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span><span class="w"> </span>ACTIVITY_ID<span class="w"> </span><span class="o">(</span>...<span class="o">)</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>-
 </span></code></pre></div>
 <p><strong>Flags</strong></p>
 <table>
@@ -3470,7 +3641,7 @@ available via the commandline (eg <a href="#strava-webhook-list"><code>strava we
 <p><strong>Description</strong></p>
 <p>Upload one or more activity files (FIT, GPX, TCX) to strava (alias of <code>gravl cp upload --to strava</code>)</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>upload<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span><span class="w"> </span><span class="o">{</span>FILE<span class="w"> </span><span class="p">|</span><span class="w"> </span>DIRECTORY<span class="o">}</span><span class="w"> </span><span class="o">(</span>...<span class="o">)</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>upload<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span><span class="w"> </span><span class="o">{</span>FILE<span class="w"> </span><span class="p">|</span><span class="w"> </span>DIRECTORY<span class="o">}</span><span class="w"> </span><span class="o">(</span>...<span class="o">)</span>
 </span></code></pre></div>
 <p><strong>Flags</strong></p>
 <table>
@@ -3546,13 +3717,13 @@ available via the commandline (eg <a href="#strava-webhook-list"><code>strava we
 <p><strong>Description</strong></p>
 <p>List all active Strava webhook subscriptions for the authenticated application</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>webhook<span class="w"> </span>list<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-47-1"><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>webhook<span class="w"> </span>list<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
 </span></code></pre></div>
 <h3 id="strava-webhook-subscribe"><em>strava webhook subscribe</em></h3>
 <p><strong>Description</strong></p>
 <p>Subscribe the application to receive Strava webhook event notifications at the specified callback URL</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>webhook<span class="w"> </span>subscribe<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-48-1"><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>webhook<span class="w"> </span>subscribe<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Flags</strong></p>
 <table>
@@ -3583,13 +3754,13 @@ available via the commandline (eg <a href="#strava-webhook-list"><code>strava we
 <p><strong>Description</strong></p>
 <p>Unsubscribe from Strava webhook notifications; if no subscription ID is provided, all active subscriptions will be removed</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-47-1"><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>webhook<span class="w"> </span>unsubscribe<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-49-1"><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>webhook<span class="w"> </span>unsubscribe<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
 </span></code></pre></div>
 <h3 id="version"><em>version</em></h3>
 <p><strong>Description</strong></p>
 <p>Display the build version, commit hash, build time, and other build information for gravl</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-48-1"><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>version<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-50-1"><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>version<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
 </span></code></pre></div>
 <h3 id="zwift"><em>zwift</em></h3>
 <p><strong>Description</strong></p>
@@ -3645,7 +3816,7 @@ integration such as <a href="#cyclinganalytics">Cycling Analytics</a>.</p>
 <p><strong>Description</strong></p>
 <p>Query the Zwift API for a list of activities for the authenticated athlete</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-49-1"><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>zwift<span class="w"> </span>activities<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-51-1"><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>zwift<span class="w"> </span>activities<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Flags</strong></p>
 <table>
@@ -3670,56 +3841,56 @@ integration such as <a href="#cyclinganalytics">Cycling Analytics</a>.</p>
 <p><strong>Description</strong></p>
 <p>Query the Zwift API for a specific activity by its ID</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-50-1"><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>zwift<span class="w"> </span>activity<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span><span class="w"> </span>ACTIVITY_ID<span class="w"> </span><span class="o">(</span>...<span class="o">)</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-52-1"><a id="__codelineno-52-1" name="__codelineno-52-1" href="#__codelineno-52-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>zwift<span class="w"> </span>activity<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span><span class="w"> </span>ACTIVITY_ID<span class="w"> </span><span class="o">(</span>...<span class="o">)</span>
 </span></code></pre></div>
 <h3 id="zwift-athlete"><em>zwift athlete</em></h3>
 <p><strong>Description</strong></p>
 <p>Query the Zwift API for an athlete profile; defaults to the authenticated user if no username is specified</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-51-1"><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>zwift<span class="w"> </span>athlete<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-53-1"><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>zwift<span class="w"> </span>athlete<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
 </span></code></pre></div>
 <h3 id="zwift-files"><em>zwift files</em></h3>
 <p><strong>Description</strong></p>
 <p>List all local Zwift FIT files; if no directories are specified, defaults to the standard Zwift Activities directory</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-52-1"><a id="__codelineno-52-1" name="__codelineno-52-1" href="#__codelineno-52-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>zwift<span class="w"> </span>files<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-54-1"><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>zwift<span class="w"> </span>files<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Example</strong></p>
 <p>List all local files from the Zwift app's directory. Any files less than 1K in size or named <code>inProgressActivity.fit</code> will be ignored.</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-53-1"><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>zwift<span class="w"> </span>files
-</span><span id="__span-53-2"><a id="__codelineno-53-2" name="__codelineno-53-2" href="#__codelineno-53-2"></a><span class="m">2021</span>-02-19T19:39:25-08:00<span class="w"> </span>WRN<span class="w"> </span>skipping,<span class="w"> </span>too<span class="w"> </span>small<span class="w"> </span><span class="nv">file</span><span class="o">=</span>/Users/bzimmer/Documents/Zwift/Activities/2021-01-12-18-39-52.fit<span class="w"> </span><span class="nv">size</span><span class="o">=</span><span class="m">584</span>
-</span><span id="__span-53-3"><a id="__codelineno-53-3" name="__codelineno-53-3" href="#__codelineno-53-3"></a><span class="m">2021</span>-02-19T19:39:25-08:00<span class="w"> </span>WRN<span class="w"> </span>skipping,<span class="w"> </span>too<span class="w"> </span>small<span class="w"> </span><span class="nv">file</span><span class="o">=</span>/Users/bzimmer/Documents/Zwift/Activities/2021-01-26-18-14-13.fit<span class="w"> </span><span class="nv">size</span><span class="o">=</span><span class="m">584</span>
-</span><span id="__span-53-4"><a id="__codelineno-53-4" name="__codelineno-53-4" href="#__codelineno-53-4"></a><span class="m">2021</span>-02-19T19:39:25-08:00<span class="w"> </span>WRN<span class="w"> </span>skipping,<span class="w"> </span>activity<span class="w"> </span><span class="k">in</span><span class="w"> </span>progress<span class="w"> </span><span class="nv">file</span><span class="o">=</span>/Users/bzimmer/Documents/Zwift/Activities/inProgressActivity.fit
-</span><span id="__span-53-5"><a id="__codelineno-53-5" name="__codelineno-53-5" href="#__codelineno-53-5"></a><span class="o">[</span>
-</span><span id="__span-53-6"><a id="__codelineno-53-6" name="__codelineno-53-6" href="#__codelineno-53-6"></a><span class="w"> </span><span class="s2">"/Users/bzimmer/Documents/Zwift/Activities/2021-01-12-18-40-53.fit"</span>,
-</span><span id="__span-53-7"><a id="__codelineno-53-7" name="__codelineno-53-7" href="#__codelineno-53-7"></a><span class="w"> </span><span class="s2">"/Users/bzimmer/Documents/Zwift/Activities/2021-01-26-18-15-16.fit"</span>
-</span><span id="__span-53-8"><a id="__codelineno-53-8" name="__codelineno-53-8" href="#__codelineno-53-8"></a><span class="o">]</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-55-1"><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>zwift<span class="w"> </span>files
+</span><span id="__span-55-2"><a id="__codelineno-55-2" name="__codelineno-55-2" href="#__codelineno-55-2"></a><span class="m">2021</span>-02-19T19:39:25-08:00<span class="w"> </span>WRN<span class="w"> </span>skipping,<span class="w"> </span>too<span class="w"> </span>small<span class="w"> </span><span class="nv">file</span><span class="o">=</span>/Users/bzimmer/Documents/Zwift/Activities/2021-01-12-18-39-52.fit<span class="w"> </span><span class="nv">size</span><span class="o">=</span><span class="m">584</span>
+</span><span id="__span-55-3"><a id="__codelineno-55-3" name="__codelineno-55-3" href="#__codelineno-55-3"></a><span class="m">2021</span>-02-19T19:39:25-08:00<span class="w"> </span>WRN<span class="w"> </span>skipping,<span class="w"> </span>too<span class="w"> </span>small<span class="w"> </span><span class="nv">file</span><span class="o">=</span>/Users/bzimmer/Documents/Zwift/Activities/2021-01-26-18-14-13.fit<span class="w"> </span><span class="nv">size</span><span class="o">=</span><span class="m">584</span>
+</span><span id="__span-55-4"><a id="__codelineno-55-4" name="__codelineno-55-4" href="#__codelineno-55-4"></a><span class="m">2021</span>-02-19T19:39:25-08:00<span class="w"> </span>WRN<span class="w"> </span>skipping,<span class="w"> </span>activity<span class="w"> </span><span class="k">in</span><span class="w"> </span>progress<span class="w"> </span><span class="nv">file</span><span class="o">=</span>/Users/bzimmer/Documents/Zwift/Activities/inProgressActivity.fit
+</span><span id="__span-55-5"><a id="__codelineno-55-5" name="__codelineno-55-5" href="#__codelineno-55-5"></a><span class="o">[</span>
+</span><span id="__span-55-6"><a id="__codelineno-55-6" name="__codelineno-55-6" href="#__codelineno-55-6"></a><span class="w"> </span><span class="s2">"/Users/bzimmer/Documents/Zwift/Activities/2021-01-12-18-40-53.fit"</span>,
+</span><span id="__span-55-7"><a id="__codelineno-55-7" name="__codelineno-55-7" href="#__codelineno-55-7"></a><span class="w"> </span><span class="s2">"/Users/bzimmer/Documents/Zwift/Activities/2021-01-26-18-15-16.fit"</span>
+</span><span id="__span-55-8"><a id="__codelineno-55-8" name="__codelineno-55-8" href="#__codelineno-55-8"></a><span class="o">]</span>
 </span></code></pre></div>
 <p>This command can be easily combined with <code>jq</code> to upload files to CyclingAnalytics, Strava, or any other site.</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-54-1"><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>zwift<span class="w"> </span>files<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s2">".[]"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>xargs<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>upload<span class="w"> </span>-n
-</span><span id="__span-54-2"><a id="__codelineno-54-2" name="__codelineno-54-2" href="#__codelineno-54-2"></a><span class="m">2021</span>-02-19T19:41:50-08:00<span class="w"> </span>WRN<span class="w"> </span>skipping,<span class="w"> </span>too<span class="w"> </span>small<span class="w"> </span><span class="nv">file</span><span class="o">=</span>/Users/bzimmer/Documents/Zwift/Activities/2021-01-12-18-39-52.fit<span class="w"> </span><span class="nv">size</span><span class="o">=</span><span class="m">584</span>
-</span><span id="__span-54-3"><a id="__codelineno-54-3" name="__codelineno-54-3" href="#__codelineno-54-3"></a><span class="m">2021</span>-02-19T19:41:50-08:00<span class="w"> </span>WRN<span class="w"> </span>skipping,<span class="w"> </span>too<span class="w"> </span>small<span class="w"> </span><span class="nv">file</span><span class="o">=</span>/Users/bzimmer/Documents/Zwift/Activities/2021-01-26-18-14-13.fit<span class="w"> </span><span class="nv">size</span><span class="o">=</span><span class="m">584</span>
-</span><span id="__span-54-4"><a id="__codelineno-54-4" name="__codelineno-54-4" href="#__codelineno-54-4"></a><span class="m">2021</span>-02-19T19:41:50-08:00<span class="w"> </span>WRN<span class="w"> </span>skipping,<span class="w"> </span>activity<span class="w"> </span><span class="k">in</span><span class="w"> </span>progress<span class="w"> </span><span class="nv">file</span><span class="o">=</span>/Users/bzimmer/Documents/Zwift/Activities/inProgressActivity.fit
-</span><span id="__span-54-5"><a id="__codelineno-54-5" name="__codelineno-54-5" href="#__codelineno-54-5"></a><span class="m">2021</span>-02-19T19:41:50-08:00<span class="w"> </span>INF<span class="w"> </span>collecting<span class="w"> </span><span class="nv">file</span><span class="o">=</span>/Users/bzimmer/Documents/Zwift/Activities/2021-01-12-18-40-53.fit
-</span><span id="__span-54-6"><a id="__codelineno-54-6" name="__codelineno-54-6" href="#__codelineno-54-6"></a><span class="m">2021</span>-02-19T19:41:50-08:00<span class="w"> </span>INF<span class="w"> </span>uploading<span class="w"> </span><span class="nv">dryrun</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="nv">file</span><span class="o">=</span><span class="m">2021</span>-01-12-18-40-53.fit
-</span><span id="__span-54-7"><a id="__codelineno-54-7" name="__codelineno-54-7" href="#__codelineno-54-7"></a><span class="m">2021</span>-02-19T19:41:50-08:00<span class="w"> </span>INF<span class="w"> </span>collecting<span class="w"> </span><span class="nv">file</span><span class="o">=</span>/Users/bzimmer/Documents/Zwift/Activities/2021-01-26-18-15-16.fit
-</span><span id="__span-54-8"><a id="__codelineno-54-8" name="__codelineno-54-8" href="#__codelineno-54-8"></a><span class="m">2021</span>-02-19T19:41:50-08:00<span class="w"> </span>INF<span class="w"> </span>uploading<span class="w"> </span><span class="nv">dryrun</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="nv">file</span><span class="o">=</span><span class="m">2021</span>-01-26-18-15-16.fit
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-56-1"><a id="__codelineno-56-1" name="__codelineno-56-1" href="#__codelineno-56-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>zwift<span class="w"> </span>files<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s2">".[]"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>xargs<span class="w"> </span>gravl<span class="w"> </span>strava<span class="w"> </span>upload<span class="w"> </span>-n
+</span><span id="__span-56-2"><a id="__codelineno-56-2" name="__codelineno-56-2" href="#__codelineno-56-2"></a><span class="m">2021</span>-02-19T19:41:50-08:00<span class="w"> </span>WRN<span class="w"> </span>skipping,<span class="w"> </span>too<span class="w"> </span>small<span class="w"> </span><span class="nv">file</span><span class="o">=</span>/Users/bzimmer/Documents/Zwift/Activities/2021-01-12-18-39-52.fit<span class="w"> </span><span class="nv">size</span><span class="o">=</span><span class="m">584</span>
+</span><span id="__span-56-3"><a id="__codelineno-56-3" name="__codelineno-56-3" href="#__codelineno-56-3"></a><span class="m">2021</span>-02-19T19:41:50-08:00<span class="w"> </span>WRN<span class="w"> </span>skipping,<span class="w"> </span>too<span class="w"> </span>small<span class="w"> </span><span class="nv">file</span><span class="o">=</span>/Users/bzimmer/Documents/Zwift/Activities/2021-01-26-18-14-13.fit<span class="w"> </span><span class="nv">size</span><span class="o">=</span><span class="m">584</span>
+</span><span id="__span-56-4"><a id="__codelineno-56-4" name="__codelineno-56-4" href="#__codelineno-56-4"></a><span class="m">2021</span>-02-19T19:41:50-08:00<span class="w"> </span>WRN<span class="w"> </span>skipping,<span class="w"> </span>activity<span class="w"> </span><span class="k">in</span><span class="w"> </span>progress<span class="w"> </span><span class="nv">file</span><span class="o">=</span>/Users/bzimmer/Documents/Zwift/Activities/inProgressActivity.fit
+</span><span id="__span-56-5"><a id="__codelineno-56-5" name="__codelineno-56-5" href="#__codelineno-56-5"></a><span class="m">2021</span>-02-19T19:41:50-08:00<span class="w"> </span>INF<span class="w"> </span>collecting<span class="w"> </span><span class="nv">file</span><span class="o">=</span>/Users/bzimmer/Documents/Zwift/Activities/2021-01-12-18-40-53.fit
+</span><span id="__span-56-6"><a id="__codelineno-56-6" name="__codelineno-56-6" href="#__codelineno-56-6"></a><span class="m">2021</span>-02-19T19:41:50-08:00<span class="w"> </span>INF<span class="w"> </span>uploading<span class="w"> </span><span class="nv">dryrun</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="nv">file</span><span class="o">=</span><span class="m">2021</span>-01-12-18-40-53.fit
+</span><span id="__span-56-7"><a id="__codelineno-56-7" name="__codelineno-56-7" href="#__codelineno-56-7"></a><span class="m">2021</span>-02-19T19:41:50-08:00<span class="w"> </span>INF<span class="w"> </span>collecting<span class="w"> </span><span class="nv">file</span><span class="o">=</span>/Users/bzimmer/Documents/Zwift/Activities/2021-01-26-18-15-16.fit
+</span><span id="__span-56-8"><a id="__codelineno-56-8" name="__codelineno-56-8" href="#__codelineno-56-8"></a><span class="m">2021</span>-02-19T19:41:50-08:00<span class="w"> </span>INF<span class="w"> </span>uploading<span class="w"> </span><span class="nv">dryrun</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="nv">file</span><span class="o">=</span><span class="m">2021</span>-01-26-18-15-16.fit
 </span></code></pre></div>
 <h3 id="zwift-refresh"><em>zwift refresh</em></h3>
 <p><strong>Description</strong></p>
 <p>Acquire a new access token by authenticating with Zwift credentials</p>
 <p><strong>Syntax</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-55-1"><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>zwift<span class="w"> </span>refresh<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-57-1"><a id="__codelineno-57-1" name="__codelineno-57-1" href="#__codelineno-57-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>zwift<span class="w"> </span>refresh<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
 </span></code></pre></div>
 <p><strong>Example</strong></p>
 <p>Query for a new refresh token from Zwift.</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-56-1"><a id="__codelineno-56-1" name="__codelineno-56-1" href="#__codelineno-56-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>zwift<span class="w"> </span>refresh
-</span><span id="__span-56-2"><a id="__codelineno-56-2" name="__codelineno-56-2" href="#__codelineno-56-2"></a><span class="o">{</span>
-</span><span id="__span-56-3"><a id="__codelineno-56-3" name="__codelineno-56-3" href="#__codelineno-56-3"></a><span class="w">    </span><span class="s2">"access_token"</span>:<span class="w"> </span><span class="s2">"12345"</span>,
-</span><span id="__span-56-4"><a id="__codelineno-56-4" name="__codelineno-56-4" href="#__codelineno-56-4"></a><span class="w">    </span><span class="s2">"token_type"</span>:<span class="w"> </span><span class="s2">"bearer"</span>,
-</span><span id="__span-56-5"><a id="__codelineno-56-5" name="__codelineno-56-5" href="#__codelineno-56-5"></a><span class="w">    </span><span class="s2">"refresh_token"</span>:<span class="w"> </span><span class="s2">"67890"</span>,
-</span><span id="__span-56-6"><a id="__codelineno-56-6" name="__codelineno-56-6" href="#__codelineno-56-6"></a><span class="w">    </span><span class="s2">"expiry"</span>:<span class="w"> </span><span class="s2">"2021-02-20T01:29:05.964572-08:00"</span>
-</span><span id="__span-56-7"><a id="__codelineno-56-7" name="__codelineno-56-7" href="#__codelineno-56-7"></a><span class="o">}</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-58-1"><a id="__codelineno-58-1" name="__codelineno-58-1" href="#__codelineno-58-1"></a>$<span class="w"> </span>gravl<span class="w"> </span>zwift<span class="w"> </span>refresh
+</span><span id="__span-58-2"><a id="__codelineno-58-2" name="__codelineno-58-2" href="#__codelineno-58-2"></a><span class="o">{</span>
+</span><span id="__span-58-3"><a id="__codelineno-58-3" name="__codelineno-58-3" href="#__codelineno-58-3"></a><span class="w">    </span><span class="s2">"access_token"</span>:<span class="w"> </span><span class="s2">"12345"</span>,
+</span><span id="__span-58-4"><a id="__codelineno-58-4" name="__codelineno-58-4" href="#__codelineno-58-4"></a><span class="w">    </span><span class="s2">"token_type"</span>:<span class="w"> </span><span class="s2">"bearer"</span>,
+</span><span id="__span-58-5"><a id="__codelineno-58-5" name="__codelineno-58-5" href="#__codelineno-58-5"></a><span class="w">    </span><span class="s2">"refresh_token"</span>:<span class="w"> </span><span class="s2">"67890"</span>,
+</span><span id="__span-58-6"><a id="__codelineno-58-6" name="__codelineno-58-6" href="#__codelineno-58-6"></a><span class="w">    </span><span class="s2">"expiry"</span>:<span class="w"> </span><span class="s2">"2021-02-20T01:29:05.964572-08:00"</span>
+</span><span id="__span-58-7"><a id="__codelineno-58-7" name="__codelineno-58-7" href="#__codelineno-58-7"></a><span class="o">}</span>
 </span></code></pre></div>
 
 
@@ -3741,7 +3912,7 @@ integration such as <a href="#cyclinganalytics">Cycling Analytics</a>.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 17, 2026 09:12:44 UTC">December 17, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 21, 2026 18:28:09 UTC">December 21, 2026</span>
   </span>
 
     
