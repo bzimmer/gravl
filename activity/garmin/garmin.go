@@ -12,6 +12,7 @@ import (
 	api "github.com/bzimmer/activity"
 	"github.com/bzimmer/activity/garmin"
 	"github.com/rs/zerolog/log"
+	"github.com/spf13/afero"
 	"github.com/urfave/cli/v2"
 	"golang.org/x/time/rate"
 
@@ -87,10 +88,9 @@ func activitiesCommand() *cli.Command {
 // writeFile writes f to disk. dir controls the destination:
 //   - empty string: single-ID mode — stream to stdout unless --output or --overwrite is set
 //   - non-empty string: multi-ID mode — write to filepath.Join(dir, f.Filename)
+//
+// The file's directory is created when missing.
 func writeFile(c *cli.Context, f *api.File, dir string) error {
-	if f == nil || f.Reader == nil {
-		return nil
-	}
 	if dir == "" && !c.IsSet("overwrite") && !c.IsSet("output") {
 		_, err := io.Copy(c.App.Writer, f)
 		return err
@@ -106,16 +106,7 @@ func writeFile(c *cli.Context, f *api.File, dir string) error {
 		log.Error().Str("filename", filename).Msg("file exists and -o flag not specified")
 		return os.ErrExist
 	}
-	if err := fs.MkdirAll(filepath.Dir(filename), 0o755); err != nil {
-		return err
-	}
-	fp, err := fs.Create(filename)
-	if err != nil {
-		return err
-	}
-	defer fp.Close()
-	_, err = io.Copy(fp, f)
-	if err != nil {
+	if err := afero.WriteReader(fs, filename, f); err != nil {
 		return err
 	}
 	return gravl.Runtime(c).Encoder.Encode(f)

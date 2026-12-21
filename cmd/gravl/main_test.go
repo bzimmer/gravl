@@ -135,7 +135,7 @@ func TestProviderFactories(t *testing.T) {
 		Action: func(c *cli.Context) error {
 			rt := gravl.Runtime(c)
 			// hammerhead's Before refreshes a token over the network, so it is left out
-			for _, name := range []string{"strava", "zwift"} {
+			for _, name := range []string{"strava", "zwift", "garmin"} {
 				exp, err := rt.Exporters[name](c)
 				a.NoError(err, name)
 				a.NotNil(exp, name)
