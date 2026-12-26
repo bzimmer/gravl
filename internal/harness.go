@@ -4,19 +4,16 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"flag"
 	"fmt"
 	"io/fs"
 	"net/http"
 	"net/http/httptest"
-	"os"
 	"strings"
 	"sync"
 	"testing"
 	"time"
 
 	"github.com/hashicorp/go-metrics"
-	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
 	"github.com/spf13/afero"
 	"github.com/stretchr/testify/assert"
@@ -125,15 +122,6 @@ func walkfs(c *cli.Context) error {
 		fmt.Fprintf(c.App.ErrWriter, "%s\n", path)
 		return nil
 	})
-}
-
-func TestMain(m *testing.M) {
-	// hijack the `go test` verbose flag to manage logging
-	verbose := flag.CommandLine.Lookup("test.v")
-	if verbose.Value.String() != "" {
-		zerolog.SetGlobalLevel(zerolog.DebugLevel)
-	}
-	os.Exit(m.Run())
 }
 
 func Run(t *testing.T, tt *Harness, handler http.Handler, cmd func(*testing.T, string) *cli.Command) {
